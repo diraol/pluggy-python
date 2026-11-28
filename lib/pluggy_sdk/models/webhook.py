@@ -36,7 +36,7 @@ class Webhook(BaseModel):
     disabled_at: Optional[datetime] = Field(default=None, description="Date when the webhook was disabled", alias="disabledAt")
     created_at: Optional[datetime] = Field(default=None, description="Date when it was created", alias="createdAt")
     updated_at: Optional[datetime] = Field(default=None, description="Date of the last update", alias="updatedAt")
-    headers: Dict[str, StrictStr] = Field(description="Custom headers sent with each webhook delivery. Always present; an empty object when none are configured. A header named `X-Pluggy-Signature` here does not set or override the signature header Pluggy adds.")
+    headers: Dict[str, StrictStr] = Field(description="Custom headers sent with each webhook delivery. Always present; an empty object when none are configured. A header named `X-Pluggy-Signature` here does not set or override the signature header Pluggy adds. Header values are only returned to teams with webhook API management enabled; otherwise each value is masked as `****`.")
     __properties: ClassVar[List[str]] = ["id", "url", "event", "disabledAt", "createdAt", "updatedAt", "headers"]
 
     model_config = ConfigDict(

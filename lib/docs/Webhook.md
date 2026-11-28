@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **disabled_at** | **datetime** | Date when the webhook was disabled | [optional] 
 **created_at** | **datetime** | Date when it was created | [optional] 
 **updated_at** | **datetime** | Date of the last update | [optional] 
-**headers** | **Dict[str, str]** | Custom headers sent with each webhook delivery. Always present; an empty object when none are configured. A header named &#x60;X-Pluggy-Signature&#x60; here does not set or override the signature header Pluggy adds. | 
+**headers** | **Dict[str, str]** | Custom headers sent with each webhook delivery. Always present; an empty object when none are configured. A header named &#x60;X-Pluggy-Signature&#x60; here does not set or override the signature header Pluggy adds. Header values are only returned to teams with webhook API management enabled; otherwise each value is masked as &#x60;****&#x60;. | 
 
 ## Example
 

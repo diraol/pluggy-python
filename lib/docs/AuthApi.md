@@ -74,7 +74,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | API Key generated |  -  |
-**401** | Invalid credentials |  -  |
+**401** | Invalid credentials (&#x60;CLIENT_KEYS_UNAUTHORIZED&#x60;), an expired client secret (&#x60;CLIENT_SECRET_EXPIRED&#x60;: generate a new one) or a disabled client (&#x60;CLIENT_DISABLED&#x60;) |  -  |
 **403** | The request comes from an IP address outside the allowed IPs configured for the application. Only applications with allowed IPs configured are restricted. |  -  |
 **500** | Server Internal Error |  -  |
 

@@ -63,7 +63,7 @@ class WebhookApi:
     ) -> Webhook:
         """Create
 
-        Creates a webhook attached to the specific event and provides the notification url.  **Signature.** If your application has a webhook signing secret (generated, regenerated or removed by the team Owner in the Dashboard, under Applications → Configure → Webhooks), every delivery carries an `X-Pluggy-Signature: t=<unix timestamp in seconds>,v1=<lowercase hex>` header, set by Pluggy. `v1` is the HMAC-SHA256 of `<t>.<raw request body>`, keyed with the full secret (`whsec_` plus 64 hex characters, prefix included). To verify, compute it over the raw body before any JSON parsing, compare it to `v1` in constant time, and reject a `t` more than 5 minutes away from your clock; every attempt, retries included, is signed again with a fresh `t`. Applications without a secret receive deliveries without the header, as before. A change to the secret takes a few seconds to take effect: right after regenerating, a delivery can still be signed with the previous secret (accept both for a while), and right after removing it, a delivery already on its way can arrive unsigned. See [Webhook security](https://docs.pluggy.ai/docs/developer-tools/webhook-security).
+        Creates a webhook attached to the specific event and provides the notification url.  **Signature.** If your application has a webhook signing secret (generated, regenerated or removed by the team Owner in the Dashboard, under Applications → Configure → Webhooks), every delivery carries an `X-Pluggy-Signature: t=<unix timestamp in seconds>,v1=<lowercase hex>` header, set by Pluggy. `v1` is the HMAC-SHA256 of `<t>.<raw request body>`, keyed with the full secret (`whsec_` plus 64 hex characters, prefix included). To verify, compute it over the raw body before any JSON parsing, compare it to `v1` in constant time, and reject a `t` more than 5 minutes away from your clock; every attempt, retries included, is signed again with a fresh `t`. Applications without a secret receive deliveries without the header, as before. A change to the secret takes a few seconds to take effect: right after regenerating, a delivery can still be signed with the previous secret (accept both for a while), and right after removing it, a delivery already on its way can arrive unsigned. See [Webhook security](https://docs.pluggy.ai/docs/developer-tools/webhook-security).  Managing webhooks with an API key is opt-in: it is disabled by default and must be enabled for your team. Contact support if you want access, or manage webhooks in the Dashboard (Applications → Configure → Webhooks).
 
         :param create_webhook: Expects the following webhooks parameters: event: One of the event types that are supported. url: An https url that will receive the POST of the event. The host must be a publicly resolvable domain — IP literals, localhost, *.localhost, *.local, *.internal, and hostnames that resolve to a private/loopback/link-local/reserved range are rejected. headers: optional key-value pairs to send with the POST of the event. (required)
         :type create_webhook: CreateWebhook
@@ -100,6 +100,7 @@ class WebhookApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "Webhook",
             '400': "ItemCreationErrorResponse",
+            '403': "GlobalErrorResponse",
             '500': "GlobalErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -132,7 +133,7 @@ class WebhookApi:
     ) -> ApiResponse[Webhook]:
         """Create
 
-        Creates a webhook attached to the specific event and provides the notification url.  **Signature.** If your application has a webhook signing secret (generated, regenerated or removed by the team Owner in the Dashboard, under Applications → Configure → Webhooks), every delivery carries an `X-Pluggy-Signature: t=<unix timestamp in seconds>,v1=<lowercase hex>` header, set by Pluggy. `v1` is the HMAC-SHA256 of `<t>.<raw request body>`, keyed with the full secret (`whsec_` plus 64 hex characters, prefix included). To verify, compute it over the raw body before any JSON parsing, compare it to `v1` in constant time, and reject a `t` more than 5 minutes away from your clock; every attempt, retries included, is signed again with a fresh `t`. Applications without a secret receive deliveries without the header, as before. A change to the secret takes a few seconds to take effect: right after regenerating, a delivery can still be signed with the previous secret (accept both for a while), and right after removing it, a delivery already on its way can arrive unsigned. See [Webhook security](https://docs.pluggy.ai/docs/developer-tools/webhook-security).
+        Creates a webhook attached to the specific event and provides the notification url.  **Signature.** If your application has a webhook signing secret (generated, regenerated or removed by the team Owner in the Dashboard, under Applications → Configure → Webhooks), every delivery carries an `X-Pluggy-Signature: t=<unix timestamp in seconds>,v1=<lowercase hex>` header, set by Pluggy. `v1` is the HMAC-SHA256 of `<t>.<raw request body>`, keyed with the full secret (`whsec_` plus 64 hex characters, prefix included). To verify, compute it over the raw body before any JSON parsing, compare it to `v1` in constant time, and reject a `t` more than 5 minutes away from your clock; every attempt, retries included, is signed again with a fresh `t`. Applications without a secret receive deliveries without the header, as before. A change to the secret takes a few seconds to take effect: right after regenerating, a delivery can still be signed with the previous secret (accept both for a while), and right after removing it, a delivery already on its way can arrive unsigned. See [Webhook security](https://docs.pluggy.ai/docs/developer-tools/webhook-security).  Managing webhooks with an API key is opt-in: it is disabled by default and must be enabled for your team. Contact support if you want access, or manage webhooks in the Dashboard (Applications → Configure → Webhooks).
 
         :param create_webhook: Expects the following webhooks parameters: event: One of the event types that are supported. url: An https url that will receive the POST of the event. The host must be a publicly resolvable domain — IP literals, localhost, *.localhost, *.local, *.internal, and hostnames that resolve to a private/loopback/link-local/reserved range are rejected. headers: optional key-value pairs to send with the POST of the event. (required)
         :type create_webhook: CreateWebhook
@@ -169,6 +170,7 @@ class WebhookApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "Webhook",
             '400': "ItemCreationErrorResponse",
+            '403': "GlobalErrorResponse",
             '500': "GlobalErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -201,7 +203,7 @@ class WebhookApi:
     ) -> RESTResponseType:
         """Create
 
-        Creates a webhook attached to the specific event and provides the notification url.  **Signature.** If your application has a webhook signing secret (generated, regenerated or removed by the team Owner in the Dashboard, under Applications → Configure → Webhooks), every delivery carries an `X-Pluggy-Signature: t=<unix timestamp in seconds>,v1=<lowercase hex>` header, set by Pluggy. `v1` is the HMAC-SHA256 of `<t>.<raw request body>`, keyed with the full secret (`whsec_` plus 64 hex characters, prefix included). To verify, compute it over the raw body before any JSON parsing, compare it to `v1` in constant time, and reject a `t` more than 5 minutes away from your clock; every attempt, retries included, is signed again with a fresh `t`. Applications without a secret receive deliveries without the header, as before. A change to the secret takes a few seconds to take effect: right after regenerating, a delivery can still be signed with the previous secret (accept both for a while), and right after removing it, a delivery already on its way can arrive unsigned. See [Webhook security](https://docs.pluggy.ai/docs/developer-tools/webhook-security).
+        Creates a webhook attached to the specific event and provides the notification url.  **Signature.** If your application has a webhook signing secret (generated, regenerated or removed by the team Owner in the Dashboard, under Applications → Configure → Webhooks), every delivery carries an `X-Pluggy-Signature: t=<unix timestamp in seconds>,v1=<lowercase hex>` header, set by Pluggy. `v1` is the HMAC-SHA256 of `<t>.<raw request body>`, keyed with the full secret (`whsec_` plus 64 hex characters, prefix included). To verify, compute it over the raw body before any JSON parsing, compare it to `v1` in constant time, and reject a `t` more than 5 minutes away from your clock; every attempt, retries included, is signed again with a fresh `t`. Applications without a secret receive deliveries without the header, as before. A change to the secret takes a few seconds to take effect: right after regenerating, a delivery can still be signed with the previous secret (accept both for a while), and right after removing it, a delivery already on its way can arrive unsigned. See [Webhook security](https://docs.pluggy.ai/docs/developer-tools/webhook-security).  Managing webhooks with an API key is opt-in: it is disabled by default and must be enabled for your team. Contact support if you want access, or manage webhooks in the Dashboard (Applications → Configure → Webhooks).
 
         :param create_webhook: Expects the following webhooks parameters: event: One of the event types that are supported. url: An https url that will receive the POST of the event. The host must be a publicly resolvable domain — IP literals, localhost, *.localhost, *.local, *.internal, and hostnames that resolve to a private/loopback/link-local/reserved range are rejected. headers: optional key-value pairs to send with the POST of the event. (required)
         :type create_webhook: CreateWebhook
@@ -238,6 +240,7 @@ class WebhookApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "Webhook",
             '400': "ItemCreationErrorResponse",
+            '403': "GlobalErrorResponse",
             '500': "GlobalErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -343,7 +346,7 @@ class WebhookApi:
     ) -> ICountResponse:
         """Delete
 
-        Deletes a webhook listener by its id
+        Deletes a webhook listener by its id  Managing webhooks with an API key is opt-in: it is disabled by default and must be enabled for your team. Contact support if you want access, or manage webhooks in the Dashboard (Applications → Configure → Webhooks).
 
         :param id: webhook primary identifier (required)
         :type id: UUID
@@ -380,6 +383,7 @@ class WebhookApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ICountResponse",
             '404': "GlobalErrorResponse",
+            '403': "GlobalErrorResponse",
             '500': "GlobalErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -412,7 +416,7 @@ class WebhookApi:
     ) -> ApiResponse[ICountResponse]:
         """Delete
 
-        Deletes a webhook listener by its id
+        Deletes a webhook listener by its id  Managing webhooks with an API key is opt-in: it is disabled by default and must be enabled for your team. Contact support if you want access, or manage webhooks in the Dashboard (Applications → Configure → Webhooks).
 
         :param id: webhook primary identifier (required)
         :type id: UUID
@@ -449,6 +453,7 @@ class WebhookApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ICountResponse",
             '404': "GlobalErrorResponse",
+            '403': "GlobalErrorResponse",
             '500': "GlobalErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -481,7 +486,7 @@ class WebhookApi:
     ) -> RESTResponseType:
         """Delete
 
-        Deletes a webhook listener by its id
+        Deletes a webhook listener by its id  Managing webhooks with an API key is opt-in: it is disabled by default and must be enabled for your team. Contact support if you want access, or manage webhooks in the Dashboard (Applications → Configure → Webhooks).
 
         :param id: webhook primary identifier (required)
         :type id: UUID
@@ -518,6 +523,7 @@ class WebhookApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ICountResponse",
             '404': "GlobalErrorResponse",
+            '403': "GlobalErrorResponse",
             '500': "GlobalErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -611,7 +617,7 @@ class WebhookApi:
     ) -> WebhooksList200Response:
         """List
 
-        Retrieves all Webhooks associated with your application
+        Retrieves all Webhooks associated with your application.  Header values are only returned to teams with webhook API management enabled; otherwise each value is masked as `****`.
 
         :param page_size: Page size for the paging request, default: 500. Maximum: 500
         :type page_size: float
@@ -684,7 +690,7 @@ class WebhookApi:
     ) -> ApiResponse[WebhooksList200Response]:
         """List
 
-        Retrieves all Webhooks associated with your application
+        Retrieves all Webhooks associated with your application.  Header values are only returned to teams with webhook API management enabled; otherwise each value is masked as `****`.
 
         :param page_size: Page size for the paging request, default: 500. Maximum: 500
         :type page_size: float
@@ -757,7 +763,7 @@ class WebhookApi:
     ) -> RESTResponseType:
         """List
 
-        Retrieves all Webhooks associated with your application
+        Retrieves all Webhooks associated with your application.  Header values are only returned to teams with webhook API management enabled; otherwise each value is masked as `****`.
 
         :param page_size: Page size for the paging request, default: 500. Maximum: 500
         :type page_size: float
@@ -896,7 +902,7 @@ class WebhookApi:
     ) -> Webhook:
         """Retrieve
 
-        Retrieves a specific webhook
+        Retrieves a specific webhook.  Header values are only returned to teams with webhook API management enabled; otherwise each value is masked as `****`.
 
         :param id: webhook primary identifier (required)
         :type id: str
@@ -965,7 +971,7 @@ class WebhookApi:
     ) -> ApiResponse[Webhook]:
         """Retrieve
 
-        Retrieves a specific webhook
+        Retrieves a specific webhook.  Header values are only returned to teams with webhook API management enabled; otherwise each value is masked as `****`.
 
         :param id: webhook primary identifier (required)
         :type id: str
@@ -1034,7 +1040,7 @@ class WebhookApi:
     ) -> RESTResponseType:
         """Retrieve
 
-        Retrieves a specific webhook
+        Retrieves a specific webhook.  Header values are only returned to teams with webhook API management enabled; otherwise each value is masked as `****`.
 
         :param id: webhook primary identifier (required)
         :type id: str
@@ -1164,7 +1170,7 @@ class WebhookApi:
     ) -> Webhook:
         """Update
 
-        Updates a webhook event and/or url listener. Once updated all events that are triggered will replicate the updated logic
+        Updates a webhook event and/or url listener. Once updated all events that are triggered will replicate the updated logic  Managing webhooks with an API key is opt-in: it is disabled by default and must be enabled for your team. Contact support if you want access, or manage webhooks in the Dashboard (Applications → Configure → Webhooks).
 
         :param id: webhook primary identifier (required)
         :type id: UUID
@@ -1205,6 +1211,7 @@ class WebhookApi:
             '200': "Webhook",
             '400': "WebhookCreationErrorResponse",
             '404': "GlobalErrorResponse",
+            '403': "GlobalErrorResponse",
             '500': "GlobalErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -1238,7 +1245,7 @@ class WebhookApi:
     ) -> ApiResponse[Webhook]:
         """Update
 
-        Updates a webhook event and/or url listener. Once updated all events that are triggered will replicate the updated logic
+        Updates a webhook event and/or url listener. Once updated all events that are triggered will replicate the updated logic  Managing webhooks with an API key is opt-in: it is disabled by default and must be enabled for your team. Contact support if you want access, or manage webhooks in the Dashboard (Applications → Configure → Webhooks).
 
         :param id: webhook primary identifier (required)
         :type id: UUID
@@ -1279,6 +1286,7 @@ class WebhookApi:
             '200': "Webhook",
             '400': "WebhookCreationErrorResponse",
             '404': "GlobalErrorResponse",
+            '403': "GlobalErrorResponse",
             '500': "GlobalErrorResponse",
         }
         response_data = self.api_client.call_api(
@@ -1312,7 +1320,7 @@ class WebhookApi:
     ) -> RESTResponseType:
         """Update
 
-        Updates a webhook event and/or url listener. Once updated all events that are triggered will replicate the updated logic
+        Updates a webhook event and/or url listener. Once updated all events that are triggered will replicate the updated logic  Managing webhooks with an API key is opt-in: it is disabled by default and must be enabled for your team. Contact support if you want access, or manage webhooks in the Dashboard (Applications → Configure → Webhooks).
 
         :param id: webhook primary identifier (required)
         :type id: UUID
@@ -1353,6 +1361,7 @@ class WebhookApi:
             '200': "Webhook",
             '400': "WebhookCreationErrorResponse",
             '404': "GlobalErrorResponse",
+            '403': "GlobalErrorResponse",
             '500': "GlobalErrorResponse",
         }
         response_data = self.api_client.call_api(

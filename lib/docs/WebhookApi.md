@@ -20,6 +20,8 @@ Creates a webhook attached to the specific event and provides the notification u
 
 **Signature.** If your application has a webhook signing secret (generated, regenerated or removed by the team Owner in the Dashboard, under Applications → Configure → Webhooks), every delivery carries an `X-Pluggy-Signature: t=<unix timestamp in seconds>,v1=<lowercase hex>` header, set by Pluggy. `v1` is the HMAC-SHA256 of `<t>.<raw request body>`, keyed with the full secret (`whsec_` plus 64 hex characters, prefix included). To verify, compute it over the raw body before any JSON parsing, compare it to `v1` in constant time, and reject a `t` more than 5 minutes away from your clock; every attempt, retries included, is signed again with a fresh `t`. Applications without a secret receive deliveries without the header, as before. A change to the secret takes a few seconds to take effect: right after regenerating, a delivery can still be signed with the previous secret (accept both for a while), and right after removing it, a delivery already on its way can arrive unsigned. See [Webhook security](https://docs.pluggy.ai/docs/developer-tools/webhook-security).
 
+Managing webhooks with an API key is opt-in: it is disabled by default and must be enabled for your team. Contact support if you want access, or manage webhooks in the Dashboard (Applications → Configure → Webhooks).
+
 ### Example
 
 * Api Key Authentication (default):
@@ -91,6 +93,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **201** | Created webhook |  -  |
 **400** | Invalid parameters |  -  |
+**403** | The feature is not enabled for this client |  -  |
 **500** | Unexpected error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -101,6 +104,8 @@ Name | Type | Description  | Notes
 Delete
 
 Deletes a webhook listener by its id
+
+Managing webhooks with an API key is opt-in: it is disabled by default and must be enabled for your team. Contact support if you want access, or manage webhooks in the Dashboard (Applications → Configure → Webhooks).
 
 ### Example
 
@@ -172,6 +177,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Webhook was deleted |  -  |
 **404** | Webhook not found |  -  |
+**403** | The feature is not enabled for this client |  -  |
 **500** | Unexpected error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -181,7 +187,9 @@ Name | Type | Description  | Notes
 
 List
 
-Retrieves all Webhooks associated with your application
+Retrieves all Webhooks associated with your application.
+
+Header values are only returned to teams with webhook API management enabled; otherwise each value is masked as `****`.
 
 ### Example
 
@@ -264,7 +272,9 @@ Name | Type | Description  | Notes
 
 Retrieve
 
-Retrieves a specific webhook
+Retrieves a specific webhook.
+
+Header values are only returned to teams with webhook API management enabled; otherwise each value is masked as `****`.
 
 ### Example
 
@@ -347,6 +357,8 @@ Update
 
 Updates a webhook event and/or url listener. Once updated all events that are triggered will replicate the updated logic
 
+Managing webhooks with an API key is opt-in: it is disabled by default and must be enabled for your team. Contact support if you want access, or manage webhooks in the Dashboard (Applications → Configure → Webhooks).
+
 ### Example
 
 * Api Key Authentication (default):
@@ -421,6 +433,7 @@ Name | Type | Description  | Notes
 **200** | Update the webhook that was sent |  -  |
 **400** | Invalid parameters |  -  |
 **404** | Webhook not found |  -  |
+**403** | The feature is not enabled for this client |  -  |
 **500** | Unexpected error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
