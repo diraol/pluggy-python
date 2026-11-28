@@ -138,7 +138,7 @@
             }
           },
           "401": {
-            "description": "Invalid credentials",
+            "description": "Invalid credentials (`CLIENT_KEYS_UNAUTHORIZED`), an expired client secret (`CLIENT_SECRET_EXPIRED`: generate a new one) or a disabled client (`CLIENT_DISABLED`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -151,6 +151,14 @@
                       "code": 401,
                       "codeDescription": "CLIENT_KEYS_UNAUTHORIZED",
                       "message": "Client keys are invalid"
+                    }
+                  },
+                  "clientSecretExpired": {
+                    "summary": "Client secret has expired",
+                    "value": {
+                      "code": 401,
+                      "codeDescription": "CLIENT_SECRET_EXPIRED",
+                      "message": "client secret has expired, generate a new one"
                     }
                   },
                   "clientDisabled": {
@@ -3827,7 +3835,7 @@
       "get": {
         "operationId": "webhooks-list",
         "summary": "List",
-        "description": "Retrieves all Webhooks associated with your application",
+        "description": "Retrieves all Webhooks associated with your application.\n\nHeader values are only returned to teams with webhook API management enabled; otherwise each value is masked as `****`.",
         "parameters": [
           {
             "description": "Page size for the paging request, default: 500. Maximum: 500",
@@ -3965,7 +3973,7 @@
       "post": {
         "operationId": "webhooks-create",
         "summary": "Create",
-        "description": "Creates a webhook attached to the specific event and provides the notification url.\n\n**Signature.** If your application has a webhook signing secret (generated, regenerated or removed by the team Owner in the Dashboard, under Applications → Configure → Webhooks), every delivery carries an `X-Pluggy-Signature: t=<unix timestamp in seconds>,v1=<lowercase hex>` header, set by Pluggy. `v1` is the HMAC-SHA256 of `<t>.<raw request body>`, keyed with the full secret (`whsec_` plus 64 hex characters, prefix included). To verify, compute it over the raw body before any JSON parsing, compare it to `v1` in constant time, and reject a `t` more than 5 minutes away from your clock; every attempt, retries included, is signed again with a fresh `t`. Applications without a secret receive deliveries without the header, as before. A change to the secret takes a few seconds to take effect: right after regenerating, a delivery can still be signed with the previous secret (accept both for a while), and right after removing it, a delivery already on its way can arrive unsigned. See [Webhook security](https://docs.pluggy.ai/docs/developer-tools/webhook-security).",
+        "description": "Creates a webhook attached to the specific event and provides the notification url.\n\n**Signature.** If your application has a webhook signing secret (generated, regenerated or removed by the team Owner in the Dashboard, under Applications → Configure → Webhooks), every delivery carries an `X-Pluggy-Signature: t=<unix timestamp in seconds>,v1=<lowercase hex>` header, set by Pluggy. `v1` is the HMAC-SHA256 of `<t>.<raw request body>`, keyed with the full secret (`whsec_` plus 64 hex characters, prefix included). To verify, compute it over the raw body before any JSON parsing, compare it to `v1` in constant time, and reject a `t` more than 5 minutes away from your clock; every attempt, retries included, is signed again with a fresh `t`. Applications without a secret receive deliveries without the header, as before. A change to the secret takes a few seconds to take effect: right after regenerating, a delivery can still be signed with the previous secret (accept both for a while), and right after removing it, a delivery already on its way can arrive unsigned. See [Webhook security](https://docs.pluggy.ai/docs/developer-tools/webhook-security).\n\nManaging webhooks with an API key is opt-in: it is disabled by default and must be enabled for your team. Contact support if you want access, or manage webhooks in the Dashboard (Applications → Configure → Webhooks).",
         "responses": {
           "201": {
             "description": "Created webhook",
@@ -4073,6 +4081,26 @@
               }
             }
           },
+          "403": {
+            "description": "The feature is not enabled for this client",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlobalErrorResponse"
+                },
+                "examples": {
+                  "featureNotEnabled": {
+                    "summary": "Managing webhooks with an API key is not enabled",
+                    "value": {
+                      "message": "Managing webhooks with an API key is not enabled for this application. Configure webhooks in the Dashboard (Applications → Configure → Webhooks), or contact support to enable API management.",
+                      "code": 403,
+                      "codeDescription": "WEBHOOKS_API_FEATURE_NOT_ENABLED"
+                    }
+                  }
+                }
+              }
+            }
+          },
           "500": {
             "description": "Unexpected error",
             "content": {
@@ -4118,7 +4146,7 @@
       "get": {
         "operationId": "webhooks-retrieve",
         "summary": "Retrieve",
-        "description": "Retrieves a specific webhook",
+        "description": "Retrieves a specific webhook.\n\nHeader values are only returned to teams with webhook API management enabled; otherwise each value is masked as `****`.",
         "responses": {
           "200": {
             "description": "Retrieve a webhook.",
@@ -4196,7 +4224,7 @@
       "patch": {
         "operationId": "webhooks-update",
         "summary": "Update",
-        "description": "Updates a webhook event and/or url listener. Once updated all events that are triggered will replicate the updated logic",
+        "description": "Updates a webhook event and/or url listener. Once updated all events that are triggered will replicate the updated logic\n\nManaging webhooks with an API key is opt-in: it is disabled by default and must be enabled for your team. Contact support if you want access, or manage webhooks in the Dashboard (Applications → Configure → Webhooks).",
         "responses": {
           "200": {
             "description": "Update the webhook that was sent",
@@ -4312,6 +4340,26 @@
               }
             }
           },
+          "403": {
+            "description": "The feature is not enabled for this client",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlobalErrorResponse"
+                },
+                "examples": {
+                  "featureNotEnabled": {
+                    "summary": "Managing webhooks with an API key is not enabled",
+                    "value": {
+                      "message": "Managing webhooks with an API key is not enabled for this application. Configure webhooks in the Dashboard (Applications → Configure → Webhooks), or contact support to enable API management.",
+                      "code": 403,
+                      "codeDescription": "WEBHOOKS_API_FEATURE_NOT_ENABLED"
+                    }
+                  }
+                }
+              }
+            }
+          },
           "500": {
             "description": "Unexpected error",
             "content": {
@@ -4367,7 +4415,7 @@
       "delete": {
         "operationId": "webhooks-delete",
         "summary": "Delete",
-        "description": "Deletes a webhook listener by its id",
+        "description": "Deletes a webhook listener by its id\n\nManaging webhooks with an API key is opt-in: it is disabled by default and must be enabled for your team. Contact support if you want access, or manage webhooks in the Dashboard (Applications → Configure → Webhooks).",
         "responses": {
           "200": {
             "description": "Webhook was deleted",
@@ -4390,6 +4438,26 @@
                   "code": 404,
                   "codeDescription": "WEBHOOK_NOT_FOUND",
                   "message": "webhook not found"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The feature is not enabled for this client",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlobalErrorResponse"
+                },
+                "examples": {
+                  "featureNotEnabled": {
+                    "summary": "Managing webhooks with an API key is not enabled",
+                    "value": {
+                      "message": "Managing webhooks with an API key is not enabled for this application. Configure webhooks in the Dashboard (Applications → Configure → Webhooks), or contact support to enable API management.",
+                      "code": 403,
+                      "codeDescription": "WEBHOOKS_API_FEATURE_NOT_ENABLED"
+                    }
+                  }
                 }
               }
             }
@@ -11289,7 +11357,7 @@
             "additionalProperties": {
               "type": "string"
             },
-            "description": "Custom headers sent with each webhook delivery. Always present; an empty object when none are configured. A header named `X-Pluggy-Signature` here does not set or override the signature header Pluggy adds."
+            "description": "Custom headers sent with each webhook delivery. Always present; an empty object when none are configured. A header named `X-Pluggy-Signature` here does not set or override the signature header Pluggy adds. Header values are only returned to teams with webhook API management enabled; otherwise each value is masked as `****`."
           }
         },
         "type": "object",
