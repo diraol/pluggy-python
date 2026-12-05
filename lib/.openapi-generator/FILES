@@ -42,6 +42,7 @@ docs/Category.md
 docs/CategoryApi.md
 docs/ClientCategoryRule.md
 docs/Company.md
+docs/ConnectTokenOptions.md
 docs/ConnectTokenRequest.md
 docs/ConnectTokenResponse.md
 docs/Connector.md
@@ -54,6 +55,7 @@ docs/ConnectorListResponse.md
 docs/ConnectorUserAction.md
 docs/Consent.md
 docs/ConsentApi.md
+docs/ConsentTermsDocument.md
 docs/CreateAutomaticPixPaymentRequest.md
 docs/CreateBoleto.md
 docs/CreateBoletoBoleto.md
@@ -78,9 +80,12 @@ docs/CreateWebhook.md
 docs/CredentialSelectOption.md
 docs/CreditCardMetadata.md
 docs/CreditData.md
+docs/CursorPageResponseInvestmentTransactions.md
+docs/CursorPageResponseInvestments.md
 docs/CursorPageResponseItems.md
 docs/CursorPageResponseTransactions.md
 docs/DAILY.md
+docs/DataRetrieveScrRequest.md
 docs/Debtor.md
 docs/DebtorBankAccount.md
 docs/DisaggregatedCreditLimit.md
@@ -236,6 +241,7 @@ docs/SmartTransferPreauthorizationPaymentsList200Response.md
 docs/StatusDetail.md
 docs/StatusDetailProduct.md
 docs/StatusDetailProductWarning.md
+docs/TermsAcceptance.md
 docs/Transaction.md
 docs/TransactionApi.md
 docs/UpdateItem.md
@@ -313,6 +319,7 @@ pluggy_sdk/models/business_party.py
 pluggy_sdk/models/category.py
 pluggy_sdk/models/client_category_rule.py
 pluggy_sdk/models/company.py
+pluggy_sdk/models/connect_token_options.py
 pluggy_sdk/models/connect_token_request.py
 pluggy_sdk/models/connect_token_response.py
 pluggy_sdk/models/connector.py
@@ -323,6 +330,7 @@ pluggy_sdk/models/connector_incident.py
 pluggy_sdk/models/connector_list_response.py
 pluggy_sdk/models/connector_user_action.py
 pluggy_sdk/models/consent.py
+pluggy_sdk/models/consent_terms_document.py
 pluggy_sdk/models/create_automatic_pix_payment_request.py
 pluggy_sdk/models/create_boleto.py
 pluggy_sdk/models/create_boleto_boleto.py
@@ -347,10 +355,13 @@ pluggy_sdk/models/create_webhook.py
 pluggy_sdk/models/credential_select_option.py
 pluggy_sdk/models/credit_card_metadata.py
 pluggy_sdk/models/credit_data.py
+pluggy_sdk/models/cursor_page_response_investment_transactions.py
+pluggy_sdk/models/cursor_page_response_investments.py
 pluggy_sdk/models/cursor_page_response_items.py
 pluggy_sdk/models/cursor_page_response_transactions.py
 pluggy_sdk/models/custom.py
 pluggy_sdk/models/daily.py
+pluggy_sdk/models/data_retrieve_scr_request.py
 pluggy_sdk/models/debtor.py
 pluggy_sdk/models/debtor_bank_account.py
 pluggy_sdk/models/disaggregated_credit_limit.py
@@ -493,6 +504,7 @@ pluggy_sdk/models/smart_transfer_preauthorization_payments_list200_response.py
 pluggy_sdk/models/status_detail.py
 pluggy_sdk/models/status_detail_product.py
 pluggy_sdk/models/status_detail_product_warning.py
+pluggy_sdk/models/terms_acceptance.py
 pluggy_sdk/models/transaction.py
 pluggy_sdk/models/update_item.py
 pluggy_sdk/models/update_item_parameters.py
@@ -513,4 +525,10 @@ setup.cfg
 setup.py
 test-requirements.txt
 test/__init__.py
+test/test_connect_token_options.py
+test/test_consent_terms_document.py
+test/test_cursor_page_response_investment_transactions.py
+test/test_cursor_page_response_investments.py
+test/test_data_retrieve_scr_request.py
+test/test_terms_acceptance.py
 tox.ini

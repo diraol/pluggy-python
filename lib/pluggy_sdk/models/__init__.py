@@ -47,6 +47,7 @@ from pluggy_sdk.models.custom import CUSTOM
 from pluggy_sdk.models.category import Category
 from pluggy_sdk.models.client_category_rule import ClientCategoryRule
 from pluggy_sdk.models.company import Company
+from pluggy_sdk.models.connect_token_options import ConnectTokenOptions
 from pluggy_sdk.models.connect_token_request import ConnectTokenRequest
 from pluggy_sdk.models.connect_token_response import ConnectTokenResponse
 from pluggy_sdk.models.connector import Connector
@@ -57,6 +58,7 @@ from pluggy_sdk.models.connector_incident import ConnectorIncident
 from pluggy_sdk.models.connector_list_response import ConnectorListResponse
 from pluggy_sdk.models.connector_user_action import ConnectorUserAction
 from pluggy_sdk.models.consent import Consent
+from pluggy_sdk.models.consent_terms_document import ConsentTermsDocument
 from pluggy_sdk.models.create_automatic_pix_payment_request import CreateAutomaticPixPaymentRequest
 from pluggy_sdk.models.create_boleto import CreateBoleto
 from pluggy_sdk.models.create_boleto_boleto import CreateBoletoBoleto
@@ -81,9 +83,12 @@ from pluggy_sdk.models.create_webhook import CreateWebhook
 from pluggy_sdk.models.credential_select_option import CredentialSelectOption
 from pluggy_sdk.models.credit_card_metadata import CreditCardMetadata
 from pluggy_sdk.models.credit_data import CreditData
+from pluggy_sdk.models.cursor_page_response_investment_transactions import CursorPageResponseInvestmentTransactions
+from pluggy_sdk.models.cursor_page_response_investments import CursorPageResponseInvestments
 from pluggy_sdk.models.cursor_page_response_items import CursorPageResponseItems
 from pluggy_sdk.models.cursor_page_response_transactions import CursorPageResponseTransactions
 from pluggy_sdk.models.daily import DAILY
+from pluggy_sdk.models.data_retrieve_scr_request import DataRetrieveScrRequest
 from pluggy_sdk.models.debtor import Debtor
 from pluggy_sdk.models.debtor_bank_account import DebtorBankAccount
 from pluggy_sdk.models.disaggregated_credit_limit import DisaggregatedCreditLimit
@@ -226,6 +231,7 @@ from pluggy_sdk.models.smart_transfer_preauthorization_payments_list200_response
 from pluggy_sdk.models.status_detail import StatusDetail
 from pluggy_sdk.models.status_detail_product import StatusDetailProduct
 from pluggy_sdk.models.status_detail_product_warning import StatusDetailProductWarning
+from pluggy_sdk.models.terms_acceptance import TermsAcceptance
 from pluggy_sdk.models.transaction import Transaction
 from pluggy_sdk.models.update_item import UpdateItem
 from pluggy_sdk.models.update_item_parameters import UpdateItemParameters

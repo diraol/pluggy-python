@@ -379,7 +379,7 @@ class AuthApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ConnectTokenResponse",
-            '403': "NotAuthenticatedResponse",
+            '403': "GlobalErrorResponse",
             '404': "GlobalErrorResponse",
             '500': "GlobalErrorResponse",
         }
@@ -449,7 +449,7 @@ class AuthApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ConnectTokenResponse",
-            '403': "NotAuthenticatedResponse",
+            '403': "GlobalErrorResponse",
             '404': "GlobalErrorResponse",
             '500': "GlobalErrorResponse",
         }
@@ -519,7 +519,7 @@ class AuthApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ConnectTokenResponse",
-            '403': "NotAuthenticatedResponse",
+            '403': "GlobalErrorResponse",
             '404': "GlobalErrorResponse",
             '500': "GlobalErrorResponse",
         }

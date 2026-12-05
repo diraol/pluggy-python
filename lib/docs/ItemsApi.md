@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 
 # **items_create**
-> Item items_create(create_item)
+> Item items_create(create_item, pluggy_consent_version=pluggy_consent_version)
 
 Create
 
@@ -54,10 +54,11 @@ with pluggy_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = pluggy_sdk.ItemsApi(api_client)
     create_item = {"connectorId":2,"parameters":{"user":"user-ok","password":"password-ok"},"webhookUrl":"https://example.com/webhook"} # CreateItem | 
+    pluggy_consent_version = 'pluggy_consent_version_example' # str | Exact document version explicitly accepted in the Connect widget. Must have been issued for this authenticated connect-token session. Required when the connect token's `options.products` includes `SCR` (400 `CONSENT_TERMS_VERSION_REQUIRED` without it). Otherwise optional for legacy integrations; omission does not record a T&C acceptance. (optional)
 
     try:
         # Create
-        api_response = api_instance.items_create(create_item)
+        api_response = api_instance.items_create(create_item, pluggy_consent_version=pluggy_consent_version)
         print("The response of ItemsApi->items_create:\n")
         pprint(api_response)
     except Exception as e:
@@ -72,6 +73,7 @@ with pluggy_sdk.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **create_item** | [**CreateItem**](CreateItem.md)|  | 
+ **pluggy_consent_version** | **str**| Exact document version explicitly accepted in the Connect widget. Must have been issued for this authenticated connect-token session. Required when the connect token&#39;s &#x60;options.products&#x60; includes &#x60;SCR&#x60; (400 &#x60;CONSENT_TERMS_VERSION_REQUIRED&#x60; without it). Otherwise optional for legacy integrations; omission does not record a T&amp;C acceptance. | [optional] 
 
 ### Return type
 

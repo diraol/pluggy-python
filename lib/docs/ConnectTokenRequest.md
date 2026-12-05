@@ -7,7 +7,7 @@ Create a connect token request payload
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **item_id** | **UUID** | Item identifier to allow Connect Widget to performan an update on it. | [optional] 
-**options** | [**ItemOptions**](ItemOptions.md) |  | [optional] 
+**options** | [**ConnectTokenOptions**](ConnectTokenOptions.md) |  | [optional] 
 
 ## Example
 

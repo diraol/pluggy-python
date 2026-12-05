@@ -49,6 +49,7 @@ class ItemsApi:
     def items_create(
         self,
         create_item: CreateItem,
+        pluggy_consent_version: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Exact document version explicitly accepted in the Connect widget. Must have been issued for this authenticated connect-token session. Required when the connect token's `options.products` includes `SCR` (400 `CONSENT_TERMS_VERSION_REQUIRED` without it). Otherwise optional for legacy integrations; omission does not record a T&C acceptance.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -68,6 +69,8 @@ class ItemsApi:
 
         :param create_item: (required)
         :type create_item: CreateItem
+        :param pluggy_consent_version: Exact document version explicitly accepted in the Connect widget. Must have been issued for this authenticated connect-token session. Required when the connect token's `options.products` includes `SCR` (400 `CONSENT_TERMS_VERSION_REQUIRED` without it). Otherwise optional for legacy integrations; omission does not record a T&C acceptance.
+        :type pluggy_consent_version: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -92,6 +95,7 @@ class ItemsApi:
 
         _param = self._items_create_serialize(
             create_item=create_item,
+            pluggy_consent_version=pluggy_consent_version,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -119,6 +123,7 @@ class ItemsApi:
     def items_create_with_http_info(
         self,
         create_item: CreateItem,
+        pluggy_consent_version: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Exact document version explicitly accepted in the Connect widget. Must have been issued for this authenticated connect-token session. Required when the connect token's `options.products` includes `SCR` (400 `CONSENT_TERMS_VERSION_REQUIRED` without it). Otherwise optional for legacy integrations; omission does not record a T&C acceptance.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -138,6 +143,8 @@ class ItemsApi:
 
         :param create_item: (required)
         :type create_item: CreateItem
+        :param pluggy_consent_version: Exact document version explicitly accepted in the Connect widget. Must have been issued for this authenticated connect-token session. Required when the connect token's `options.products` includes `SCR` (400 `CONSENT_TERMS_VERSION_REQUIRED` without it). Otherwise optional for legacy integrations; omission does not record a T&C acceptance.
+        :type pluggy_consent_version: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -162,6 +169,7 @@ class ItemsApi:
 
         _param = self._items_create_serialize(
             create_item=create_item,
+            pluggy_consent_version=pluggy_consent_version,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -189,6 +197,7 @@ class ItemsApi:
     def items_create_without_preload_content(
         self,
         create_item: CreateItem,
+        pluggy_consent_version: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Exact document version explicitly accepted in the Connect widget. Must have been issued for this authenticated connect-token session. Required when the connect token's `options.products` includes `SCR` (400 `CONSENT_TERMS_VERSION_REQUIRED` without it). Otherwise optional for legacy integrations; omission does not record a T&C acceptance.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -208,6 +217,8 @@ class ItemsApi:
 
         :param create_item: (required)
         :type create_item: CreateItem
+        :param pluggy_consent_version: Exact document version explicitly accepted in the Connect widget. Must have been issued for this authenticated connect-token session. Required when the connect token's `options.products` includes `SCR` (400 `CONSENT_TERMS_VERSION_REQUIRED` without it). Otherwise optional for legacy integrations; omission does not record a T&C acceptance.
+        :type pluggy_consent_version: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -232,6 +243,7 @@ class ItemsApi:
 
         _param = self._items_create_serialize(
             create_item=create_item,
+            pluggy_consent_version=pluggy_consent_version,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -254,6 +266,7 @@ class ItemsApi:
     def _items_create_serialize(
         self,
         create_item,
+        pluggy_consent_version,
         _request_auth,
         _content_type,
         _headers,
@@ -277,6 +290,8 @@ class ItemsApi:
         # process the path parameters
         # process the query parameters
         # process the header parameters
+        if pluggy_consent_version is not None:
+            self.api_client._set_header(_header_params, 'Pluggy-Consent-Version', pluggy_consent_version)
         # process the form parameters
         # process the body parameter
         if create_item is not None:

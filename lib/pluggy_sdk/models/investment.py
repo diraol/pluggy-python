@@ -78,7 +78,7 @@ class Investment(BaseModel):
     created_at: Optional[datetime] = Field(default=None, description="Date when the investment was first ingested by Pluggy.", alias="createdAt")
     updated_at: Optional[datetime] = Field(default=None, description="Date of the last update of the investment data.", alias="updatedAt")
     institution: Optional[InvestmentInstitution] = Field(default=None, description="Financial institution holding the investment.")
-    transactions: Optional[List[InvestmentTransaction]] = Field(default=None, description="Movements of the investment. Only present on endpoints that return transactions inline; use `GET /investments/{id}/transactions` otherwise.")
+    transactions: Optional[List[InvestmentTransaction]] = Field(default=None, description="Movements of the investment. Only returned inline by the v1 `GET /investments` and `GET /investments/{id}`, and only for clients created before the embedded-transactions deprecation; the v2 endpoints never return it. Read them from `GET /v2/investments/{id}/transactions`.")
     __properties: ClassVar[List[str]] = ["id", "itemId", "type", "subtype", "number", "balance", "name", "lastMonthRate", "lastTwelveMonthsRate", "annualRate", "currencyCode", "code", "isin", "value", "quantity", "amount", "taxes", "taxes2", "date", "owner", "amountProfit", "amountWithdrawal", "amountOriginal", "metadata", "dueDate", "issuer", "issuerCNPJ", "issueDate", "purchaseDate", "gracePeriodDate", "rate", "rateType", "fixedAnnualRate", "taxExempt", "ratePeriodicity", "indexerAdditionalInfo", "priceFactor", "debtor", "couponPayment", "status", "createdAt", "updatedAt", "institution", "transactions"]
 
     @field_validator('type')

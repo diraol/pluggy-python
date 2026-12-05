@@ -157,7 +157,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Created connect token |  -  |
-**403** | Unauthenticated |  -  |
+**403** | Unauthenticated, or &#x60;options.products&#x60; includes &#x60;SCR&#x60; for a client without the SCR feature |  -  |
 **404** | Related itemId to update not found |  -  |
 **500** | Unexpected error |  -  |
 

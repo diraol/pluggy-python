@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "1.0.0.post78"
+__version__ = "1.0.0.post79"
 
 # Define package exports
 __all__ = [
@@ -84,6 +84,7 @@ __all__ = [
     "Category",
     "ClientCategoryRule",
     "Company",
+    "ConnectTokenOptions",
     "ConnectTokenRequest",
     "ConnectTokenResponse",
     "Connector",
@@ -94,6 +95,7 @@ __all__ = [
     "ConnectorListResponse",
     "ConnectorUserAction",
     "Consent",
+    "ConsentTermsDocument",
     "CreateAutomaticPixPaymentRequest",
     "CreateBoleto",
     "CreateBoletoBoleto",
@@ -118,9 +120,12 @@ __all__ = [
     "CredentialSelectOption",
     "CreditCardMetadata",
     "CreditData",
+    "CursorPageResponseInvestmentTransactions",
+    "CursorPageResponseInvestments",
     "CursorPageResponseItems",
     "CursorPageResponseTransactions",
     "DAILY",
+    "DataRetrieveScrRequest",
     "Debtor",
     "DebtorBankAccount",
     "DisaggregatedCreditLimit",
@@ -263,6 +268,7 @@ __all__ = [
     "StatusDetail",
     "StatusDetailProduct",
     "StatusDetailProductWarning",
+    "TermsAcceptance",
     "Transaction",
     "UpdateItem",
     "UpdateItemParameters",
@@ -347,6 +353,7 @@ from pluggy_sdk.models.custom import CUSTOM as CUSTOM
 from pluggy_sdk.models.category import Category as Category
 from pluggy_sdk.models.client_category_rule import ClientCategoryRule as ClientCategoryRule
 from pluggy_sdk.models.company import Company as Company
+from pluggy_sdk.models.connect_token_options import ConnectTokenOptions as ConnectTokenOptions
 from pluggy_sdk.models.connect_token_request import ConnectTokenRequest as ConnectTokenRequest
 from pluggy_sdk.models.connect_token_response import ConnectTokenResponse as ConnectTokenResponse
 from pluggy_sdk.models.connector import Connector as Connector
@@ -357,6 +364,7 @@ from pluggy_sdk.models.connector_incident import ConnectorIncident as ConnectorI
 from pluggy_sdk.models.connector_list_response import ConnectorListResponse as ConnectorListResponse
 from pluggy_sdk.models.connector_user_action import ConnectorUserAction as ConnectorUserAction
 from pluggy_sdk.models.consent import Consent as Consent
+from pluggy_sdk.models.consent_terms_document import ConsentTermsDocument as ConsentTermsDocument
 from pluggy_sdk.models.create_automatic_pix_payment_request import CreateAutomaticPixPaymentRequest as CreateAutomaticPixPaymentRequest
 from pluggy_sdk.models.create_boleto import CreateBoleto as CreateBoleto
 from pluggy_sdk.models.create_boleto_boleto import CreateBoletoBoleto as CreateBoletoBoleto
@@ -381,9 +389,12 @@ from pluggy_sdk.models.create_webhook import CreateWebhook as CreateWebhook
 from pluggy_sdk.models.credential_select_option import CredentialSelectOption as CredentialSelectOption
 from pluggy_sdk.models.credit_card_metadata import CreditCardMetadata as CreditCardMetadata
 from pluggy_sdk.models.credit_data import CreditData as CreditData
+from pluggy_sdk.models.cursor_page_response_investment_transactions import CursorPageResponseInvestmentTransactions as CursorPageResponseInvestmentTransactions
+from pluggy_sdk.models.cursor_page_response_investments import CursorPageResponseInvestments as CursorPageResponseInvestments
 from pluggy_sdk.models.cursor_page_response_items import CursorPageResponseItems as CursorPageResponseItems
 from pluggy_sdk.models.cursor_page_response_transactions import CursorPageResponseTransactions as CursorPageResponseTransactions
 from pluggy_sdk.models.daily import DAILY as DAILY
+from pluggy_sdk.models.data_retrieve_scr_request import DataRetrieveScrRequest as DataRetrieveScrRequest
 from pluggy_sdk.models.debtor import Debtor as Debtor
 from pluggy_sdk.models.debtor_bank_account import DebtorBankAccount as DebtorBankAccount
 from pluggy_sdk.models.disaggregated_credit_limit import DisaggregatedCreditLimit as DisaggregatedCreditLimit
@@ -526,6 +537,7 @@ from pluggy_sdk.models.smart_transfer_preauthorization_payments_list200_response
 from pluggy_sdk.models.status_detail import StatusDetail as StatusDetail
 from pluggy_sdk.models.status_detail_product import StatusDetailProduct as StatusDetailProduct
 from pluggy_sdk.models.status_detail_product_warning import StatusDetailProductWarning as StatusDetailProductWarning
+from pluggy_sdk.models.terms_acceptance import TermsAcceptance as TermsAcceptance
 from pluggy_sdk.models.transaction import Transaction as Transaction
 from pluggy_sdk.models.update_item import UpdateItem as UpdateItem
 from pluggy_sdk.models.update_item_parameters import UpdateItemParameters as UpdateItemParameters

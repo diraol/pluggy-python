@@ -21,6 +21,7 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from pluggy_sdk.models.terms_acceptance import TermsAcceptance
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -36,7 +37,8 @@ class Consent(BaseModel):
     created_at: datetime = Field(description="Date when the consent was given", alias="createdAt")
     expires_at: Optional[datetime] = Field(default=None, description="Date when the consent expires. Null if the consent doesn't expire", alias="expiresAt")
     revoked_at: Optional[datetime] = Field(default=None, description="Date when the consent was revoked", alias="revokedAt")
-    __properties: ClassVar[List[str]] = ["id", "itemId", "products", "openFinancePermissionsGranted", "createdAt", "expiresAt", "revokedAt"]
+    terms_acceptance: Optional[TermsAcceptance] = Field(default=None, alias="termsAcceptance")
+    __properties: ClassVar[List[str]] = ["id", "itemId", "products", "openFinancePermissionsGranted", "createdAt", "expiresAt", "revokedAt", "termsAcceptance"]
 
     @field_validator('products')
     def products_validate_enum(cls, value):
@@ -96,6 +98,9 @@ class Consent(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of terms_acceptance
+        if self.terms_acceptance:
+            _dict['termsAcceptance'] = self.terms_acceptance.to_dict()
         # set to None if revoked_at (nullable) is None
         # and model_fields_set contains the field
         if self.revoked_at is None and "revoked_at" in self.model_fields_set:
@@ -119,7 +124,8 @@ class Consent(BaseModel):
             "openFinancePermissionsGranted": obj.get("openFinancePermissionsGranted"),
             "createdAt": obj.get("createdAt"),
             "expiresAt": obj.get("expiresAt"),
-            "revokedAt": obj.get("revokedAt")
+            "revokedAt": obj.get("revokedAt"),
+            "termsAcceptance": TermsAcceptance.from_dict(obj["termsAcceptance"]) if obj.get("termsAcceptance") is not None else None
         })
         return _obj
 

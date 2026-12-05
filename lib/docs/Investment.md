@@ -49,7 +49,7 @@ Name | Type | Description | Notes
 **created_at** | **datetime** | Date when the investment was first ingested by Pluggy. | [optional] 
 **updated_at** | **datetime** | Date of the last update of the investment data. | [optional] 
 **institution** | [**InvestmentInstitution**](InvestmentInstitution.md) | Financial institution holding the investment. | [optional] 
-**transactions** | [**List[InvestmentTransaction]**](InvestmentTransaction.md) | Movements of the investment. Only present on endpoints that return transactions inline; use &#x60;GET /investments/{id}/transactions&#x60; otherwise. | [optional] 
+**transactions** | [**List[InvestmentTransaction]**](InvestmentTransaction.md) | Movements of the investment. Only returned inline by the v1 &#x60;GET /investments&#x60; and &#x60;GET /investments/{id}&#x60;, and only for clients created before the embedded-transactions deprecation; the v2 endpoints never return it. Read them from &#x60;GET /v2/investments/{id}/transactions&#x60;. | [optional] 
 
 ## Example
 

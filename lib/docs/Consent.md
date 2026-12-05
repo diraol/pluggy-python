@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **created_at** | **datetime** | Date when the consent was given | 
 **expires_at** | **datetime** | Date when the consent expires. Null if the consent doesn&#39;t expire | [optional] 
 **revoked_at** | **datetime** | Date when the consent was revoked | [optional] 
+**terms_acceptance** | [**TermsAcceptance**](TermsAcceptance.md) |  | [optional] 
 
 ## Example
 

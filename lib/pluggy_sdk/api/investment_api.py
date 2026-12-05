@@ -21,6 +21,8 @@ from pydantic import Field, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import List, Optional, Union
 from typing_extensions import Annotated
 from uuid import UUID
+from pluggy_sdk.models.cursor_page_response_investment_transactions import CursorPageResponseInvestmentTransactions
+from pluggy_sdk.models.cursor_page_response_investments import CursorPageResponseInvestments
 from pluggy_sdk.models.investment import Investment
 from pluggy_sdk.models.investments_list200_response import InvestmentsList200Response
 from pluggy_sdk.models.page_response_investment_transactions import PageResponseInvestmentTransactions
@@ -455,6 +457,386 @@ class InvestmentApi:
 
 
     @validate_call
+    def investment_transactions_list_by_cursor(
+        self,
+        id: Annotated[UUID, Field(description="Investment primary identifier")],
+        ids: Annotated[Optional[List[UUID]], Field(description="Array of investment transaction identifiers, comma separated. Combines with 'dateFrom', 'dateTo' and 'createdAtFrom': the result is the listed transactions that also match those filters. Maximum of 500 ids per request.")] = None,
+        date_from: Annotated[Optional[datetime], Field(description="Filter transactions whose date is greater than or equal to this date. Format (yyyy-mm-dd)")] = None,
+        date_to: Annotated[Optional[datetime], Field(description="Filter transactions whose date is lower than or equal to this date (the whole day is included). Format (yyyy-mm-dd)")] = None,
+        created_at_from: Annotated[Optional[datetime], Field(description="Filter greater than createdAt. Format (yyyy-mm-ddThh:mm:ss.000Z)")] = None,
+        after: Annotated[Optional[StrictStr], Field(description="Opaque cursor taken from the `after` query parameter of the previous page's `next` value. Omit it to read the first page. Never build or decode it yourself.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> CursorPageResponseInvestmentTransactions:
+        """List investment transactions by cursor
+
+        Recovers the transactions of an investment, newest first, using cursor-based pagination. `dateFrom`, `dateTo`, `createdAtFrom` and `ids` behave as on GET /v2/transactions: `ids` narrows the date range instead of replacing it.
+
+        :param id: Investment primary identifier (required)
+        :type id: UUID
+        :param ids: Array of investment transaction identifiers, comma separated. Combines with 'dateFrom', 'dateTo' and 'createdAtFrom': the result is the listed transactions that also match those filters. Maximum of 500 ids per request.
+        :type ids: List[UUID]
+        :param date_from: Filter transactions whose date is greater than or equal to this date. Format (yyyy-mm-dd)
+        :type date_from: datetime
+        :param date_to: Filter transactions whose date is lower than or equal to this date (the whole day is included). Format (yyyy-mm-dd)
+        :type date_to: datetime
+        :param created_at_from: Filter greater than createdAt. Format (yyyy-mm-ddThh:mm:ss.000Z)
+        :type created_at_from: datetime
+        :param after: Opaque cursor taken from the `after` query parameter of the previous page's `next` value. Omit it to read the first page. Never build or decode it yourself.
+        :type after: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._investment_transactions_list_by_cursor_serialize(
+            id=id,
+            ids=ids,
+            date_from=date_from,
+            date_to=date_to,
+            created_at_from=created_at_from,
+            after=after,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CursorPageResponseInvestmentTransactions",
+            '400': "GlobalErrorResponse",
+            '500': "GlobalErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def investment_transactions_list_by_cursor_with_http_info(
+        self,
+        id: Annotated[UUID, Field(description="Investment primary identifier")],
+        ids: Annotated[Optional[List[UUID]], Field(description="Array of investment transaction identifiers, comma separated. Combines with 'dateFrom', 'dateTo' and 'createdAtFrom': the result is the listed transactions that also match those filters. Maximum of 500 ids per request.")] = None,
+        date_from: Annotated[Optional[datetime], Field(description="Filter transactions whose date is greater than or equal to this date. Format (yyyy-mm-dd)")] = None,
+        date_to: Annotated[Optional[datetime], Field(description="Filter transactions whose date is lower than or equal to this date (the whole day is included). Format (yyyy-mm-dd)")] = None,
+        created_at_from: Annotated[Optional[datetime], Field(description="Filter greater than createdAt. Format (yyyy-mm-ddThh:mm:ss.000Z)")] = None,
+        after: Annotated[Optional[StrictStr], Field(description="Opaque cursor taken from the `after` query parameter of the previous page's `next` value. Omit it to read the first page. Never build or decode it yourself.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[CursorPageResponseInvestmentTransactions]:
+        """List investment transactions by cursor
+
+        Recovers the transactions of an investment, newest first, using cursor-based pagination. `dateFrom`, `dateTo`, `createdAtFrom` and `ids` behave as on GET /v2/transactions: `ids` narrows the date range instead of replacing it.
+
+        :param id: Investment primary identifier (required)
+        :type id: UUID
+        :param ids: Array of investment transaction identifiers, comma separated. Combines with 'dateFrom', 'dateTo' and 'createdAtFrom': the result is the listed transactions that also match those filters. Maximum of 500 ids per request.
+        :type ids: List[UUID]
+        :param date_from: Filter transactions whose date is greater than or equal to this date. Format (yyyy-mm-dd)
+        :type date_from: datetime
+        :param date_to: Filter transactions whose date is lower than or equal to this date (the whole day is included). Format (yyyy-mm-dd)
+        :type date_to: datetime
+        :param created_at_from: Filter greater than createdAt. Format (yyyy-mm-ddThh:mm:ss.000Z)
+        :type created_at_from: datetime
+        :param after: Opaque cursor taken from the `after` query parameter of the previous page's `next` value. Omit it to read the first page. Never build or decode it yourself.
+        :type after: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._investment_transactions_list_by_cursor_serialize(
+            id=id,
+            ids=ids,
+            date_from=date_from,
+            date_to=date_to,
+            created_at_from=created_at_from,
+            after=after,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CursorPageResponseInvestmentTransactions",
+            '400': "GlobalErrorResponse",
+            '500': "GlobalErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def investment_transactions_list_by_cursor_without_preload_content(
+        self,
+        id: Annotated[UUID, Field(description="Investment primary identifier")],
+        ids: Annotated[Optional[List[UUID]], Field(description="Array of investment transaction identifiers, comma separated. Combines with 'dateFrom', 'dateTo' and 'createdAtFrom': the result is the listed transactions that also match those filters. Maximum of 500 ids per request.")] = None,
+        date_from: Annotated[Optional[datetime], Field(description="Filter transactions whose date is greater than or equal to this date. Format (yyyy-mm-dd)")] = None,
+        date_to: Annotated[Optional[datetime], Field(description="Filter transactions whose date is lower than or equal to this date (the whole day is included). Format (yyyy-mm-dd)")] = None,
+        created_at_from: Annotated[Optional[datetime], Field(description="Filter greater than createdAt. Format (yyyy-mm-ddThh:mm:ss.000Z)")] = None,
+        after: Annotated[Optional[StrictStr], Field(description="Opaque cursor taken from the `after` query parameter of the previous page's `next` value. Omit it to read the first page. Never build or decode it yourself.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """List investment transactions by cursor
+
+        Recovers the transactions of an investment, newest first, using cursor-based pagination. `dateFrom`, `dateTo`, `createdAtFrom` and `ids` behave as on GET /v2/transactions: `ids` narrows the date range instead of replacing it.
+
+        :param id: Investment primary identifier (required)
+        :type id: UUID
+        :param ids: Array of investment transaction identifiers, comma separated. Combines with 'dateFrom', 'dateTo' and 'createdAtFrom': the result is the listed transactions that also match those filters. Maximum of 500 ids per request.
+        :type ids: List[UUID]
+        :param date_from: Filter transactions whose date is greater than or equal to this date. Format (yyyy-mm-dd)
+        :type date_from: datetime
+        :param date_to: Filter transactions whose date is lower than or equal to this date (the whole day is included). Format (yyyy-mm-dd)
+        :type date_to: datetime
+        :param created_at_from: Filter greater than createdAt. Format (yyyy-mm-ddThh:mm:ss.000Z)
+        :type created_at_from: datetime
+        :param after: Opaque cursor taken from the `after` query parameter of the previous page's `next` value. Omit it to read the first page. Never build or decode it yourself.
+        :type after: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._investment_transactions_list_by_cursor_serialize(
+            id=id,
+            ids=ids,
+            date_from=date_from,
+            date_to=date_to,
+            created_at_from=created_at_from,
+            after=after,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CursorPageResponseInvestmentTransactions",
+            '400': "GlobalErrorResponse",
+            '500': "GlobalErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _investment_transactions_list_by_cursor_serialize(
+        self,
+        id,
+        ids,
+        date_from,
+        date_to,
+        created_at_from,
+        after,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+            'ids': 'csv',
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if id is not None:
+            _path_params['id'] = id
+        # process the query parameters
+        if ids is not None:
+            
+            _query_params.append(('ids', ids))
+            
+        if date_from is not None:
+            if isinstance(date_from, datetime):
+                _query_params.append(
+                    (
+                        'dateFrom',
+                        date_from.strftime(
+                            self.api_client.configuration.datetime_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('dateFrom', date_from))
+            
+        if date_to is not None:
+            if isinstance(date_to, datetime):
+                _query_params.append(
+                    (
+                        'dateTo',
+                        date_to.strftime(
+                            self.api_client.configuration.datetime_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('dateTo', date_to))
+            
+        if created_at_from is not None:
+            if isinstance(created_at_from, datetime):
+                _query_params.append(
+                    (
+                        'createdAtFrom',
+                        created_at_from.strftime(
+                            self.api_client.configuration.datetime_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('createdAtFrom', created_at_from))
+            
+        if after is not None:
+            
+            _query_params.append(('after', after))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'default'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v2/investments/{id}/transactions',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def investments_list(
         self,
         item_id: Annotated[UUID, Field(description="Item's primary identifier")],
@@ -753,6 +1135,309 @@ class InvestmentApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/investments',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def investments_list_by_cursor(
+        self,
+        item_id: Annotated[UUID, Field(description="Item primary identifier")],
+        type: Annotated[Optional[StrictStr], Field(description="Investment's type to filter")] = None,
+        after: Annotated[Optional[StrictStr], Field(description="Opaque cursor taken from the `after` query parameter of the previous page's `next` value. Omit it to read the first page. Never build or decode it yourself.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> CursorPageResponseInvestments:
+        """List investments by cursor
+
+        Recovers the investments of an item, newest first, using cursor-based pagination. Unlike GET /investments, the response never embeds each investment's transactions: read them from GET /v2/investments/{id}/transactions.
+
+        :param item_id: Item primary identifier (required)
+        :type item_id: UUID
+        :param type: Investment's type to filter
+        :type type: str
+        :param after: Opaque cursor taken from the `after` query parameter of the previous page's `next` value. Omit it to read the first page. Never build or decode it yourself.
+        :type after: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._investments_list_by_cursor_serialize(
+            item_id=item_id,
+            type=type,
+            after=after,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CursorPageResponseInvestments",
+            '400': "GlobalErrorResponse",
+            '500': "GlobalErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def investments_list_by_cursor_with_http_info(
+        self,
+        item_id: Annotated[UUID, Field(description="Item primary identifier")],
+        type: Annotated[Optional[StrictStr], Field(description="Investment's type to filter")] = None,
+        after: Annotated[Optional[StrictStr], Field(description="Opaque cursor taken from the `after` query parameter of the previous page's `next` value. Omit it to read the first page. Never build or decode it yourself.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[CursorPageResponseInvestments]:
+        """List investments by cursor
+
+        Recovers the investments of an item, newest first, using cursor-based pagination. Unlike GET /investments, the response never embeds each investment's transactions: read them from GET /v2/investments/{id}/transactions.
+
+        :param item_id: Item primary identifier (required)
+        :type item_id: UUID
+        :param type: Investment's type to filter
+        :type type: str
+        :param after: Opaque cursor taken from the `after` query parameter of the previous page's `next` value. Omit it to read the first page. Never build or decode it yourself.
+        :type after: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._investments_list_by_cursor_serialize(
+            item_id=item_id,
+            type=type,
+            after=after,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CursorPageResponseInvestments",
+            '400': "GlobalErrorResponse",
+            '500': "GlobalErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def investments_list_by_cursor_without_preload_content(
+        self,
+        item_id: Annotated[UUID, Field(description="Item primary identifier")],
+        type: Annotated[Optional[StrictStr], Field(description="Investment's type to filter")] = None,
+        after: Annotated[Optional[StrictStr], Field(description="Opaque cursor taken from the `after` query parameter of the previous page's `next` value. Omit it to read the first page. Never build or decode it yourself.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """List investments by cursor
+
+        Recovers the investments of an item, newest first, using cursor-based pagination. Unlike GET /investments, the response never embeds each investment's transactions: read them from GET /v2/investments/{id}/transactions.
+
+        :param item_id: Item primary identifier (required)
+        :type item_id: UUID
+        :param type: Investment's type to filter
+        :type type: str
+        :param after: Opaque cursor taken from the `after` query parameter of the previous page's `next` value. Omit it to read the first page. Never build or decode it yourself.
+        :type after: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._investments_list_by_cursor_serialize(
+            item_id=item_id,
+            type=type,
+            after=after,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CursorPageResponseInvestments",
+            '400': "GlobalErrorResponse",
+            '500': "GlobalErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _investments_list_by_cursor_serialize(
+        self,
+        item_id,
+        type,
+        after,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if item_id is not None:
+            
+            _query_params.append(('itemId', item_id))
+            
+        if type is not None:
+            
+            _query_params.append(('type', type))
+            
+        if after is not None:
+            
+            _query_params.append(('after', after))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'default'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v2/investments',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

@@ -21,7 +21,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
-from pluggy_sdk.models.item_options import ItemOptions
+from pluggy_sdk.models.connect_token_options import ConnectTokenOptions
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,7 +31,7 @@ class ConnectTokenRequest(BaseModel):
     Create a connect token request payload
     """ # noqa: E501
     item_id: Optional[UUID] = Field(default=None, description="Item identifier to allow Connect Widget to performan an update on it.", alias="itemId")
-    options: Optional[ItemOptions] = None
+    options: Optional[ConnectTokenOptions] = None
     __properties: ClassVar[List[str]] = ["itemId", "options"]
 
     model_config = ConfigDict(
@@ -89,7 +89,7 @@ class ConnectTokenRequest(BaseModel):
 
         _obj = cls.model_validate({
             "itemId": obj.get("itemId"),
-            "options": ItemOptions.from_dict(obj["options"]) if obj.get("options") is not None else None
+            "options": ConnectTokenOptions.from_dict(obj["options"]) if obj.get("options") is not None else None
         })
         return _obj
 
