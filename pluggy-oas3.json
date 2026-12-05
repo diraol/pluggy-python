@@ -222,11 +222,21 @@
             }
           },
           "403": {
-            "description": "Unauthenticated",
+            "description": "Unauthenticated, or `options.products` includes `SCR` for a client without the SCR feature",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/NotAuthenticatedResponse"
+                  "$ref": "#/components/schemas/GlobalErrorResponse"
+                },
+                "examples": {
+                  "scrFeatureNotEnabled": {
+                    "summary": "SCR requested by a client without the SCR feature",
+                    "value": {
+                      "code": 403,
+                      "codeDescription": "SCR_FEATURE_NOT_ENABLED",
+                      "message": "This client is not enabled to query SCR data."
+                    }
+                  }
                 }
               }
             }
@@ -660,6 +670,14 @@
                         ]
                       }
                     }
+                  },
+                  "consentVersionRequired": {
+                    "summary": "Connect session includes SCR but the request did not send the accepted terms version.",
+                    "value": {
+                      "message": "The Pluggy-Consent-Version header is required to create an item in a connect session that includes SCR",
+                      "code": 400,
+                      "codeDescription": "CONSENT_TERMS_VERSION_REQUIRED"
+                    }
                   }
                 }
               }
@@ -752,7 +770,19 @@
               "code": "PluggyClient pluggyClient = new PluggyClient('YOUR_PLUGGY_API_KEY');\nItemParameters createItemRequest = new ItemParameters(connectorId, credentials, options);\nItem item = await pluggyClient.CreateItem(createItemRequest);"
             }
           ]
-        }
+        },
+        "parameters": [
+          {
+            "name": "Pluggy-Consent-Version",
+            "in": "header",
+            "required": false,
+            "description": "Exact document version explicitly accepted in the Connect widget. Must have been issued for this authenticated connect-token session. Required when the connect token's `options.products` includes `SCR` (400 `CONSENT_TERMS_VERSION_REQUIRED` without it). Otherwise optional for legacy integrations; omission does not record a T&C acceptance.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        ]
       }
     },
     "/items/{id}": {
@@ -1456,16 +1486,29 @@
             }
           },
           "403": {
-            "description": "This client is not enabled to query SCR data.",
+            "description": "The client is not enabled to query SCR data, or the item has no consent that authorizes SCR queries. Items created after SCR consent enforcement starts need an active (not revoked) consent whose accepted terms include SCR; older items are not affected.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/GlobalErrorResponse"
                 },
-                "example": {
-                  "code": 403,
-                  "codeDescription": "SCR_FEATURE_NOT_ENABLED",
-                  "message": "This client is not enabled to query SCR data."
+                "examples": {
+                  "scrFeatureNotEnabled": {
+                    "summary": "Client without the SCR feature",
+                    "value": {
+                      "code": 403,
+                      "codeDescription": "SCR_FEATURE_NOT_ENABLED",
+                      "message": "This client is not enabled to query SCR data."
+                    }
+                  },
+                  "scrConsentRequired": {
+                    "summary": "Item without an active consent that accepted SCR terms",
+                    "value": {
+                      "code": 403,
+                      "codeDescription": "SCR_CONSENT_REQUIRED",
+                      "message": "This item has no consent that authorizes SCR queries."
+                    }
+                  }
                 }
               }
             }
@@ -1575,6 +1618,142 @@
               "pattern": "^\\d{4}(0[1-9]|1[0-2])$"
             },
             "example": "202607"
+          }
+        ]
+      }
+    },
+    "/data/scr": {
+      "post": {
+        "operationId": "data-retrieve-scr",
+        "summary": "Retrieve SCR by document",
+        "description": "Retrieves the SCR (Bacen's *Sistema de Informações de Crédito*) for a CPF or CNPJ, without a connected item.\n\nThe response is Bacen's own payload, forwarded unchanged — the same schema as `GET /items/{id}/scr`.\n\nAvailable only by agreement: it requires the `SCR_NO_CONSENT` feature on your subscription, which is never part of a standard plan. Talk to us if you want it enabled.\n\nBase dates are months, not days. When `from` and `to` are omitted the last 4 available base dates are consulted, ending 2 months back from today.\n\n**Non-production applications.** Applications whose subscription is not in production receive a synthetic, deterministic payload with exactly this schema; no consultation reaches Bacen and nothing is billed. Windows longer than 60 base dates are rejected there with `SCR_INVALID_REQUEST`.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "document"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "document": {
+                    "type": "string",
+                    "description": "CPF or CNPJ to consult. Punctuation is ignored; alphanumeric CNPJs are accepted.",
+                    "example": "11.222.333/0001-81"
+                  },
+                  "from": {
+                    "type": "string",
+                    "pattern": "^\\d{4}(0[1-9]|1[0-2])$",
+                    "description": "First base date to consult, as YYYYMM. Defaults to 3 base dates before `to`",
+                    "example": "202604"
+                  },
+                  "to": {
+                    "type": "string",
+                    "pattern": "^\\d{4}(0[1-9]|1[0-2])$",
+                    "description": "Last base date to consult, as YYYYMM. Defaults to 2 months before the current one",
+                    "example": "202607"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SCR data for the document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScrResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The document is not a valid CPF or CNPJ, or the base date range is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlobalErrorResponse"
+                },
+                "examples": {
+                  "invalidDocument": {
+                    "summary": "Invalid CPF or CNPJ",
+                    "value": {
+                      "code": 400,
+                      "codeDescription": "SCR_INVALID_DOCUMENT",
+                      "message": "Invalid document. Send a valid CPF or CNPJ."
+                    }
+                  },
+                  "invalidRange": {
+                    "summary": "Inverted or too long range",
+                    "value": {
+                      "code": 400,
+                      "codeDescription": "SCR_INVALID_REQUEST",
+                      "message": "The SCR request was rejected as invalid. Check the databaseIni/databaseFim range."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The client is not enabled to query SCR data without an item.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlobalErrorResponse"
+                },
+                "example": {
+                  "code": 403,
+                  "codeDescription": "SCR_NO_CONSENT_FEATURE_NOT_ENABLED",
+                  "message": "This client is not enabled to query SCR data without an item."
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An error occurred while fetching the SCR data from the connector",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlobalErrorResponse"
+                },
+                "example": {
+                  "code": 500,
+                  "codeDescription": "SCR_FETCH_ERROR",
+                  "message": "An error occurred while fetching the SCR data from the connector"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bacen's SCR service is temporarily unavailable. Please try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlobalErrorResponse"
+                },
+                "example": {
+                  "code": 502,
+                  "codeDescription": "SCR_SERVICE_UNAVAILABLE",
+                  "message": "Bacen's SCR service is temporarily unavailable. Please try again later.",
+                  "data": {
+                    "correlationId": "8047f6e9-bb9e-4b04-8515-e2210dc4c544"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "SCR"
+        ],
+        "security": [
+          {
+            "default": []
           }
         ]
       }
@@ -2717,6 +2896,320 @@
             "schema": {
               "type": "string"
             }
+          }
+        ]
+      }
+    },
+    "/v2/investments": {
+      "get": {
+        "operationId": "investments-list-by-cursor",
+        "summary": "List investments by cursor",
+        "description": "Recovers the investments of an item, newest first, using cursor-based pagination. Unlike GET /investments, the response never embeds each investment's transactions: read them from GET /v2/investments/{id}/transactions.",
+        "responses": {
+          "200": {
+            "description": "Retrieve a list of investments for an item using cursor-based pagination",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CursorPageResponseInvestments"
+                },
+                "examples": {
+                  "response": {
+                    "value": {
+                      "results": [
+                        {
+                          "id": "f77eccf4-7714-498e-92a9-1bebe70335d9",
+                          "code": "12.345.678/0001-00",
+                          "name": "Bahia AM Advisory FIC de FIM",
+                          "balance": 1359.39,
+                          "currencyCode": "BRL",
+                          "type": "MUTUAL_FUND",
+                          "subtype": "MULTIMARKET_FUND",
+                          "lastMonthRate": 0.24,
+                          "annualRate": 3.24,
+                          "lastTwelveMonthsRate": 3,
+                          "itemId": "207f5bcd-312a-439c-abbe-166b6632c980",
+                          "value": 500,
+                          "quantity": 3,
+                          "amount": 1500,
+                          "taxes": 40.61,
+                          "taxes2": 100,
+                          "date": "2020-07-19T18:27:41.802Z",
+                          "owner": "John Doe",
+                          "number": null,
+                          "amountProfit": 310.5,
+                          "amountWithdrawal": 1310.5,
+                          "amountOriginal": 1000,
+                          "status": "ACTIVE"
+                        }
+                      ],
+                      "next": "?itemId=a0d3e26c-3e9b-4b4a-a6c5-7e8e0b14a6a1&after=MjAyMC0xMC0xNVQwMDowMDowMC4wMDBafGE4NTM0Yzg1LTUzY2UtNGYyMS05NGQ3LTUwZTlkMmVlNDk1Nw=="
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlobalErrorResponse"
+                },
+                "examples": {
+                  "missingItemId": {
+                    "summary": "Missing itemId",
+                    "value": {
+                      "message": "itemId should not be null or undefined, itemId must be a UUID",
+                      "code": 400
+                    }
+                  },
+                  "invalidCursor": {
+                    "summary": "Invalid cursor",
+                    "value": {
+                      "message": "Invalid cursor",
+                      "code": 400,
+                      "codeDescription": "INVALID_CURSOR"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Internal Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlobalErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Investment"
+        ],
+        "security": [
+          {
+            "default": []
+          }
+        ],
+        "parameters": [
+          {
+            "description": "Item primary identifier",
+            "in": "query",
+            "name": "itemId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "a0d3e26c-3e9b-4b4a-a6c5-7e8e0b14a6a1"
+          },
+          {
+            "description": "Investment's type to filter",
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "COE",
+                "EQUITY",
+                "ETF",
+                "FIXED_INCOME",
+                "MUTUAL_FUND",
+                "SECURITY",
+                "OTHER"
+              ]
+            }
+          },
+          {
+            "description": "Opaque cursor taken from the `after` query parameter of the previous page's `next` value. Omit it to read the first page. Never build or decode it yourself.",
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "MjAyMC0xMC0xNVQwMDowMDowMC4wMDBafGE4NTM0Yzg1LTUzY2UtNGYyMS05NGQ3LTUwZTlkMmVlNDk1Nw=="
+          }
+        ]
+      }
+    },
+    "/v2/investments/{id}/transactions": {
+      "get": {
+        "operationId": "investment-transactions-list-by-cursor",
+        "summary": "List investment transactions by cursor",
+        "description": "Recovers the transactions of an investment, newest first, using cursor-based pagination. `dateFrom`, `dateTo`, `createdAtFrom` and `ids` behave as on GET /v2/transactions: `ids` narrows the date range instead of replacing it.",
+        "responses": {
+          "200": {
+            "description": "Retrieve a list of transactions for an investment using cursor-based pagination",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CursorPageResponseInvestmentTransactions"
+                },
+                "examples": {
+                  "response": {
+                    "value": {
+                      "results": [
+                        {
+                          "id": "910419d2-e833-41f2-af43-080693f7ef8a",
+                          "amount": 60000,
+                          "description": null,
+                          "value": 1200,
+                          "quantity": 50,
+                          "tradeDate": "2021-09-15T00:00:00.000Z",
+                          "date": "2021-09-15T00:00:00.000Z",
+                          "type": "SELL",
+                          "movementType": "DEBIT",
+                          "netAmount": null,
+                          "agreedRate": null,
+                          "brokerageNumber": null,
+                          "expenses": {
+                            "serviceTax": 0,
+                            "brokerageFee": 4.9,
+                            "incomeTax": 0,
+                            "tradingAssetsNoticeFee": 0,
+                            "maintenanceFee": 0,
+                            "settlementFee": 1.5,
+                            "clearingFee": 0.5,
+                            "stockExchangeFee": 1.86,
+                            "custodyFee": 0,
+                            "operatingFee": 0,
+                            "other": 0,
+                            "iof": 0,
+                            "iofProvision": 0
+                          }
+                        }
+                      ],
+                      "next": "?createdAtFrom=2026-11-01T00%3A00%3A00.000Z&after=MjAyMS0wOS0xNVQwMDowMDowMC4wMDBafDkxMDQxOWQyLWU4MzMtNDFmMi1hZjQzLTA4MDY5M2Y3ZWY4YQ=="
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlobalErrorResponse"
+                },
+                "examples": {
+                  "invalidCursor": {
+                    "summary": "Invalid cursor",
+                    "value": {
+                      "message": "Invalid cursor",
+                      "code": 400,
+                      "codeDescription": "INVALID_CURSOR"
+                    }
+                  },
+                  "idsExceedsMaxLength": {
+                    "summary": "ids parameter exceeds max length",
+                    "value": {
+                      "message": "The ids parameter cannot have more than 500 transaction ids",
+                      "code": 400,
+                      "codeDescription": "IDS_PARAMETER_EXCEEDS_MAX_LENGTH"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Internal Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlobalErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Investment"
+        ],
+        "security": [
+          {
+            "default": []
+          }
+        ],
+        "parameters": [
+          {
+            "description": "Investment primary identifier",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "562b795d-1653-429f-be86-74ead9502813"
+          },
+          {
+            "description": "Array of investment transaction identifiers, comma separated. Combines with 'dateFrom', 'dateTo' and 'createdAtFrom': the result is the listed transactions that also match those filters. Maximum of 500 ids per request.",
+            "in": "query",
+            "name": "ids",
+            "required": false,
+            "style": "form",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "example": "a8534c85-53ce-4f21-94d7-50e9d2ee4957, 05c693bf-c196-47ea-a28c-8251d6bb8a06"
+          },
+          {
+            "description": "Filter transactions whose date is greater than or equal to this date. Format (yyyy-mm-dd)",
+            "in": "query",
+            "name": "dateFrom",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "example": "2020-10-13"
+          },
+          {
+            "description": "Filter transactions whose date is lower than or equal to this date (the whole day is included). Format (yyyy-mm-dd)",
+            "in": "query",
+            "name": "dateTo",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "example": "2020-10-15"
+          },
+          {
+            "description": "Filter greater than createdAt. Format (yyyy-mm-ddThh:mm:ss.000Z)",
+            "in": "query",
+            "name": "createdAtFrom",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "example": "2020-10-13T03:00:00.000Z"
+          },
+          {
+            "description": "Opaque cursor taken from the `after` query parameter of the previous page's `next` value. Omit it to read the first page. Never build or decode it yourself.",
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "MjAyMC0xMC0xNVQwMDowMDowMC4wMDBafGE4NTM0Yzg1LTUzY2UtNGYyMS05NGQ3LTUwZTlkMmVlNDk1Nw=="
           }
         ]
       }
@@ -9537,6 +10030,71 @@
           }
         ]
       }
+    },
+    "/consents/{id}/terms": {
+      "get": {
+        "operationId": "consent-terms-retrieve",
+        "summary": "Retrieve accepted terms",
+        "description": "Retrieve the exact immutable documents covered by a consent’s T&C acceptance. Available to the client that owns the consent. Returns 404 when no versioned acceptance is recorded.",
+        "responses": {
+          "200": {
+            "description": "The accepted terms and privacy policy.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsentTermsDocument"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Consent not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlobalErrorResponse"
+                },
+                "example": {
+                  "code": 404,
+                  "codeDescription": "CONSENT_NOT_FOUND",
+                  "message": "Consent not found"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Internal Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlobalErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Consent"
+        ],
+        "security": [
+          {
+            "default": []
+          }
+        ],
+        "parameters": [
+          {
+            "description": "Consent primary identifier",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "6ec156fe-e8ac-4d9a-a4b3-7770529ab01c"
+          }
+        ]
+      }
     }
   },
   "servers": [
@@ -11956,6 +12514,54 @@
           "next"
         ]
       },
+      "CursorPageResponseInvestments": {
+        "description": "Cursor-based paginated response for investments",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Investment"
+            },
+            "description": "List of investments for the current page. This endpoint never populates `transactions`: read an investment's transactions from `GET /v2/investments/{id}/transactions`."
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Ready-to-use query string for the next page: append it as-is to the endpoint path (GET /v2/investments{next}). Null if there are no more results."
+          }
+        },
+        "type": "object",
+        "required": [
+          "results",
+          "next"
+        ]
+      },
+      "CursorPageResponseInvestmentTransactions": {
+        "description": "Cursor-based paginated response for investment transactions",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InvestmentTransaction"
+            },
+            "description": "List of investment transactions for the current page"
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Ready-to-use query string for the next page: append it as-is to the endpoint path (GET /v2/investments/{id}/transactions{next}). Null if there are no more results."
+          }
+        },
+        "type": "object",
+        "required": [
+          "results",
+          "next"
+        ]
+      },
       "CursorPageResponseTransactions": {
         "description": "Cursor-based paginated response for transactions",
         "properties": {
@@ -12893,7 +13499,7 @@
           "items": {
             "$ref": "#/components/schemas/InvestmentTransaction"
           },
-          "description": "Movements of the investment. Only present on endpoints that return transactions inline; use `GET /investments/{id}/transactions` otherwise."
+          "description": "Movements of the investment. Only returned inline by the v1 `GET /investments` and `GET /investments/{id}`, and only for clients created before the embedded-transactions deprecation; the v2 endpoints never return it. Read them from `GET /v2/investments/{id}/transactions`."
         }
       },
       "type": "object",
@@ -14044,7 +14650,7 @@
             "format": "uuid"
           },
           "options": {
-            "$ref": "#/components/schemas/ItemOptions"
+            "$ref": "#/components/schemas/ConnectTokenOptions"
           }
         },
         "example": {
@@ -16758,6 +17364,9 @@
             ],
             "format": "date-time",
             "description": "Date when the consent was revoked"
+          },
+          "termsAcceptance": {
+            "$ref": "#/components/schemas/TermsAcceptance"
           }
         },
         "type": "object",
@@ -18610,6 +19219,124 @@
         "required": [
           "date"
         ]
+      },
+      "ConnectTokenOptions": {
+        "description": "Options for a Connect session",
+        "properties": {
+          "clientUserId": {
+            "type": "string",
+            "description": "Client's external identifier for the user, it can be a ID, UUID or even an email. This is free for clients to use."
+          },
+          "webhookUrl": {
+            "type": "string",
+            "description": "Url to be notified of this specific item changes"
+          },
+          "oauthRedirectUri": {
+            "type": "string",
+            "description": "Url to redirect the user after the connect flow"
+          },
+          "avoidDuplicates": {
+            "type": "boolean",
+            "description": "Avoids creating a new item if there is already one with the same credentials"
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ACCOUNTS",
+                "CREDIT_CARDS",
+                "TRANSACTIONS",
+                "PAYMENT_DATA",
+                "INVESTMENTS",
+                "INVESTMENTS_TRANSACTIONS",
+                "IDENTITY",
+                "BROKERAGE_NOTE",
+                "MOVE_SECURITY",
+                "LOANS",
+                "SCR"
+              ]
+            },
+            "description": "Products requested for this Connect session. Include SCR to request the SCR authorization supplement; SCR requires application eligibility. Omitting products, or a list without SCR, does not request SCR terms. Data products remain the fallback for item collection when the item request omits products."
+          }
+        },
+        "type": "object"
+      },
+      "TermsAcceptance": {
+        "type": "object",
+        "description": "Recorded T&C acceptance. Absent for consent records without versioned T&C evidence. This is session attribution, not proof of a verified human identity.",
+        "required": [
+          "version",
+          "acceptedAt",
+          "connectTokenId",
+          "clientId",
+          "products"
+        ],
+        "properties": {
+          "version": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "acceptedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Server timestamp when the item request carrying the accepted version was received."
+          },
+          "connectTokenId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "clientId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ACCOUNTS",
+                "CREDIT_CARDS",
+                "TRANSACTIONS",
+                "PAYMENT_DATA",
+                "INVESTMENTS",
+                "INVESTMENTS_TRANSACTIONS",
+                "IDENTITY",
+                "BROKERAGE_NOTE",
+                "MOVE_SECURITY",
+                "LOANS",
+                "SCR"
+              ]
+            },
+            "description": "Products requested for the Connect session when the user accepted these terms."
+          }
+        }
+      },
+      "ConsentTermsDocument": {
+        "type": "object",
+        "required": [
+          "version",
+          "termsAndConditions",
+          "privacyPolicy",
+          "includesScr"
+        ],
+        "properties": {
+          "version": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "termsAndConditions": {
+            "type": "string",
+            "description": "Immutable sanitized HTML presented for acceptance."
+          },
+          "privacyPolicy": {
+            "type": "string",
+            "description": "Immutable sanitized privacy policy HTML presented with the T&C."
+          },
+          "includesScr": {
+            "type": "boolean"
+          }
+        }
       }
     },
     "x-readme": {
