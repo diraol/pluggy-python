@@ -1471,7 +1471,7 @@
             }
           },
           "400": {
-            "description": "The SCR request was rejected as invalid. Check the databaseIni/databaseFim range.",
+            "description": "The SCR request was rejected as invalid. Check the from/to range (YYYYMM, from <= to).",
             "content": {
               "application/json": {
                 "schema": {
@@ -1480,7 +1480,7 @@
                 "example": {
                   "code": 400,
                   "codeDescription": "SCR_INVALID_REQUEST",
-                  "message": "The SCR request was rejected as invalid. Check the databaseIni/databaseFim range."
+                  "message": "The SCR request was rejected as invalid. Check the from/to range (YYYYMM, from <= to)."
                 }
               }
             }
@@ -1618,142 +1618,6 @@
               "pattern": "^\\d{4}(0[1-9]|1[0-2])$"
             },
             "example": "202607"
-          }
-        ]
-      }
-    },
-    "/data/scr": {
-      "post": {
-        "operationId": "data-retrieve-scr",
-        "summary": "Retrieve SCR by document",
-        "description": "Retrieves the SCR (Bacen's *Sistema de Informações de Crédito*) for a CPF or CNPJ, without a connected item.\n\nThe response is Bacen's own payload, forwarded unchanged — the same schema as `GET /items/{id}/scr`.\n\nAvailable only by agreement: it requires the `SCR_NO_CONSENT` feature on your subscription, which is never part of a standard plan. Talk to us if you want it enabled.\n\nBase dates are months, not days. When `from` and `to` are omitted the last 4 available base dates are consulted, ending 2 months back from today.\n\n**Non-production applications.** Applications whose subscription is not in production receive a synthetic, deterministic payload with exactly this schema; no consultation reaches Bacen and nothing is billed. Windows longer than 60 base dates are rejected there with `SCR_INVALID_REQUEST`.",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "document"
-                ],
-                "additionalProperties": false,
-                "properties": {
-                  "document": {
-                    "type": "string",
-                    "description": "CPF or CNPJ to consult. Punctuation is ignored; alphanumeric CNPJs are accepted.",
-                    "example": "11.222.333/0001-81"
-                  },
-                  "from": {
-                    "type": "string",
-                    "pattern": "^\\d{4}(0[1-9]|1[0-2])$",
-                    "description": "First base date to consult, as YYYYMM. Defaults to 3 base dates before `to`",
-                    "example": "202604"
-                  },
-                  "to": {
-                    "type": "string",
-                    "pattern": "^\\d{4}(0[1-9]|1[0-2])$",
-                    "description": "Last base date to consult, as YYYYMM. Defaults to 2 months before the current one",
-                    "example": "202607"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "SCR data for the document",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ScrResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "The document is not a valid CPF or CNPJ, or the base date range is invalid.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GlobalErrorResponse"
-                },
-                "examples": {
-                  "invalidDocument": {
-                    "summary": "Invalid CPF or CNPJ",
-                    "value": {
-                      "code": 400,
-                      "codeDescription": "SCR_INVALID_DOCUMENT",
-                      "message": "Invalid document. Send a valid CPF or CNPJ."
-                    }
-                  },
-                  "invalidRange": {
-                    "summary": "Inverted or too long range",
-                    "value": {
-                      "code": 400,
-                      "codeDescription": "SCR_INVALID_REQUEST",
-                      "message": "The SCR request was rejected as invalid. Check the databaseIni/databaseFim range."
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "The client is not enabled to query SCR data without an item.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GlobalErrorResponse"
-                },
-                "example": {
-                  "code": 403,
-                  "codeDescription": "SCR_NO_CONSENT_FEATURE_NOT_ENABLED",
-                  "message": "This client is not enabled to query SCR data without an item."
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "An error occurred while fetching the SCR data from the connector",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GlobalErrorResponse"
-                },
-                "example": {
-                  "code": 500,
-                  "codeDescription": "SCR_FETCH_ERROR",
-                  "message": "An error occurred while fetching the SCR data from the connector"
-                }
-              }
-            }
-          },
-          "502": {
-            "description": "Bacen's SCR service is temporarily unavailable. Please try again later.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GlobalErrorResponse"
-                },
-                "example": {
-                  "code": 502,
-                  "codeDescription": "SCR_SERVICE_UNAVAILABLE",
-                  "message": "Bacen's SCR service is temporarily unavailable. Please try again later.",
-                  "data": {
-                    "correlationId": "8047f6e9-bb9e-4b04-8515-e2210dc4c544"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "SCR"
-        ],
-        "security": [
-          {
-            "default": []
           }
         ]
       }
