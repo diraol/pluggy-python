@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "1.0.0.post79"
+__version__ = "1.0.0.post80"
 
 # Define package exports
 __all__ = [
@@ -51,6 +51,13 @@ __all__ = [
     "ApiKeyError",
     "ApiAttributeError",
     "ApiException",
+    "BadRequestException",
+    "NotFoundException",
+    "UnauthorizedException",
+    "ForbiddenException",
+    "ServiceException",
+    "ConflictException",
+    "UnprocessableEntityException",
     "Account",
     "AccountBalanceGet200Response",
     "AccountsList200Response",
@@ -125,7 +132,6 @@ __all__ = [
     "CursorPageResponseItems",
     "CursorPageResponseTransactions",
     "DAILY",
-    "DataRetrieveScrRequest",
     "Debtor",
     "DebtorBankAccount",
     "DisaggregatedCreditLimit",
@@ -318,6 +324,13 @@ from pluggy_sdk.exceptions import ApiValueError as ApiValueError
 from pluggy_sdk.exceptions import ApiKeyError as ApiKeyError
 from pluggy_sdk.exceptions import ApiAttributeError as ApiAttributeError
 from pluggy_sdk.exceptions import ApiException as ApiException
+from pluggy_sdk.exceptions import BadRequestException as BadRequestException
+from pluggy_sdk.exceptions import NotFoundException as NotFoundException
+from pluggy_sdk.exceptions import UnauthorizedException as UnauthorizedException
+from pluggy_sdk.exceptions import ForbiddenException as ForbiddenException
+from pluggy_sdk.exceptions import ServiceException as ServiceException
+from pluggy_sdk.exceptions import ConflictException as ConflictException
+from pluggy_sdk.exceptions import UnprocessableEntityException as UnprocessableEntityException
 
 # import models into sdk package
 from pluggy_sdk.models.account import Account as Account
@@ -394,7 +407,6 @@ from pluggy_sdk.models.cursor_page_response_investments import CursorPageRespons
 from pluggy_sdk.models.cursor_page_response_items import CursorPageResponseItems as CursorPageResponseItems
 from pluggy_sdk.models.cursor_page_response_transactions import CursorPageResponseTransactions as CursorPageResponseTransactions
 from pluggy_sdk.models.daily import DAILY as DAILY
-from pluggy_sdk.models.data_retrieve_scr_request import DataRetrieveScrRequest as DataRetrieveScrRequest
 from pluggy_sdk.models.debtor import Debtor as Debtor
 from pluggy_sdk.models.debtor_bank_account import DebtorBankAccount as DebtorBankAccount
 from pluggy_sdk.models.disaggregated_credit_limit import DisaggregatedCreditLimit as DisaggregatedCreditLimit

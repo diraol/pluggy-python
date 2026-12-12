@@ -88,7 +88,6 @@ from pluggy_sdk.models.cursor_page_response_investments import CursorPageRespons
 from pluggy_sdk.models.cursor_page_response_items import CursorPageResponseItems
 from pluggy_sdk.models.cursor_page_response_transactions import CursorPageResponseTransactions
 from pluggy_sdk.models.daily import DAILY
-from pluggy_sdk.models.data_retrieve_scr_request import DataRetrieveScrRequest
 from pluggy_sdk.models.debtor import Debtor
 from pluggy_sdk.models.debtor_bank_account import DebtorBankAccount
 from pluggy_sdk.models.disaggregated_credit_limit import DisaggregatedCreditLimit

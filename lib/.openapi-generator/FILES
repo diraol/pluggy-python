@@ -85,7 +85,6 @@ docs/CursorPageResponseInvestments.md
 docs/CursorPageResponseItems.md
 docs/CursorPageResponseTransactions.md
 docs/DAILY.md
-docs/DataRetrieveScrRequest.md
 docs/Debtor.md
 docs/DebtorBankAccount.md
 docs/DisaggregatedCreditLimit.md
@@ -361,7 +360,6 @@ pluggy_sdk/models/cursor_page_response_items.py
 pluggy_sdk/models/cursor_page_response_transactions.py
 pluggy_sdk/models/custom.py
 pluggy_sdk/models/daily.py
-pluggy_sdk/models/data_retrieve_scr_request.py
 pluggy_sdk/models/debtor.py
 pluggy_sdk/models/debtor_bank_account.py
 pluggy_sdk/models/disaggregated_credit_limit.py
@@ -525,10 +523,4 @@ setup.cfg
 setup.py
 test-requirements.txt
 test/__init__.py
-test/test_connect_token_options.py
-test/test_consent_terms_document.py
-test/test_cursor_page_response_investment_transactions.py
-test/test_cursor_page_response_investments.py
-test/test_data_retrieve_scr_request.py
-test/test_terms_acceptance.py
 tox.ini
