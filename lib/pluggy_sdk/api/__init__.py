@@ -23,5 +23,4 @@ from pluggy_sdk.api.pix_por_biometria_api import PixPorBiometriaApi
 from pluggy_sdk.api.scr_api import SCRApi
 from pluggy_sdk.api.smart_transfer_api import SmartTransferApi
 from pluggy_sdk.api.transaction_api import TransactionApi
-from pluggy_sdk.api.webhook_api import WebhookApi
 

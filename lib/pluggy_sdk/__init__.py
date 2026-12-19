@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "1.0.0.post80"
+__version__ = "1.0.0.post81"
 
 # Define package exports
 __all__ = [
@@ -41,7 +41,6 @@ __all__ = [
     "SCRApi",
     "SmartTransferApi",
     "TransactionApi",
-    "WebhookApi",
     "ApiResponse",
     "ApiClient",
     "Configuration",
@@ -123,7 +122,6 @@ __all__ = [
     "CreatePixQrPaymentRequest",
     "CreateSmartTransferPayment",
     "CreateSmartTransferPreauthorization",
-    "CreateWebhook",
     "CredentialSelectOption",
     "CreditCardMetadata",
     "CreditData",
@@ -281,12 +279,7 @@ __all__ = [
     "UpdatePaymentRecipient",
     "UpdatePaymentRequest",
     "UpdateTransaction",
-    "UpdateWebhook",
     "WEEKLY",
-    "Webhook",
-    "WebhookCreationErrorResponse",
-    "WebhookEventType",
-    "WebhooksList200Response",
 ]
 
 # import apis into sdk package
@@ -312,7 +305,6 @@ from pluggy_sdk.api.pix_por_biometria_api import PixPorBiometriaApi as PixPorBio
 from pluggy_sdk.api.scr_api import SCRApi as SCRApi
 from pluggy_sdk.api.smart_transfer_api import SmartTransferApi as SmartTransferApi
 from pluggy_sdk.api.transaction_api import TransactionApi as TransactionApi
-from pluggy_sdk.api.webhook_api import WebhookApi as WebhookApi
 
 # import ApiClient
 from pluggy_sdk.api_response import ApiResponse as ApiResponse
@@ -398,7 +390,6 @@ from pluggy_sdk.models.create_pix_biometric_payment_request import CreatePixBiom
 from pluggy_sdk.models.create_pix_qr_payment_request import CreatePixQrPaymentRequest as CreatePixQrPaymentRequest
 from pluggy_sdk.models.create_smart_transfer_payment import CreateSmartTransferPayment as CreateSmartTransferPayment
 from pluggy_sdk.models.create_smart_transfer_preauthorization import CreateSmartTransferPreauthorization as CreateSmartTransferPreauthorization
-from pluggy_sdk.models.create_webhook import CreateWebhook as CreateWebhook
 from pluggy_sdk.models.credential_select_option import CredentialSelectOption as CredentialSelectOption
 from pluggy_sdk.models.credit_card_metadata import CreditCardMetadata as CreditCardMetadata
 from pluggy_sdk.models.credit_data import CreditData as CreditData
@@ -556,10 +547,5 @@ from pluggy_sdk.models.update_item_parameters import UpdateItemParameters as Upd
 from pluggy_sdk.models.update_payment_recipient import UpdatePaymentRecipient as UpdatePaymentRecipient
 from pluggy_sdk.models.update_payment_request import UpdatePaymentRequest as UpdatePaymentRequest
 from pluggy_sdk.models.update_transaction import UpdateTransaction as UpdateTransaction
-from pluggy_sdk.models.update_webhook import UpdateWebhook as UpdateWebhook
 from pluggy_sdk.models.weekly import WEEKLY as WEEKLY
-from pluggy_sdk.models.webhook import Webhook as Webhook
-from pluggy_sdk.models.webhook_creation_error_response import WebhookCreationErrorResponse as WebhookCreationErrorResponse
-from pluggy_sdk.models.webhook_event_type import WebhookEventType as WebhookEventType
-from pluggy_sdk.models.webhooks_list200_response import WebhooksList200Response as WebhooksList200Response
 

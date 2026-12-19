@@ -79,7 +79,6 @@ from pluggy_sdk.models.create_pix_biometric_payment_request import CreatePixBiom
 from pluggy_sdk.models.create_pix_qr_payment_request import CreatePixQrPaymentRequest
 from pluggy_sdk.models.create_smart_transfer_payment import CreateSmartTransferPayment
 from pluggy_sdk.models.create_smart_transfer_preauthorization import CreateSmartTransferPreauthorization
-from pluggy_sdk.models.create_webhook import CreateWebhook
 from pluggy_sdk.models.credential_select_option import CredentialSelectOption
 from pluggy_sdk.models.credit_card_metadata import CreditCardMetadata
 from pluggy_sdk.models.credit_data import CreditData
@@ -237,10 +236,5 @@ from pluggy_sdk.models.update_item_parameters import UpdateItemParameters
 from pluggy_sdk.models.update_payment_recipient import UpdatePaymentRecipient
 from pluggy_sdk.models.update_payment_request import UpdatePaymentRequest
 from pluggy_sdk.models.update_transaction import UpdateTransaction
-from pluggy_sdk.models.update_webhook import UpdateWebhook
 from pluggy_sdk.models.weekly import WEEKLY
-from pluggy_sdk.models.webhook import Webhook
-from pluggy_sdk.models.webhook_creation_error_response import WebhookCreationErrorResponse
-from pluggy_sdk.models.webhook_event_type import WebhookEventType
-from pluggy_sdk.models.webhooks_list200_response import WebhooksList200Response
 

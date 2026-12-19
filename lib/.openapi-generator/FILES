@@ -76,7 +76,6 @@ docs/CreatePixBiometricPaymentRequest.md
 docs/CreatePixQrPaymentRequest.md
 docs/CreateSmartTransferPayment.md
 docs/CreateSmartTransferPreauthorization.md
-docs/CreateWebhook.md
 docs/CredentialSelectOption.md
 docs/CreditCardMetadata.md
 docs/CreditData.md
@@ -248,13 +247,7 @@ docs/UpdateItemParameters.md
 docs/UpdatePaymentRecipient.md
 docs/UpdatePaymentRequest.md
 docs/UpdateTransaction.md
-docs/UpdateWebhook.md
 docs/WEEKLY.md
-docs/Webhook.md
-docs/WebhookApi.md
-docs/WebhookCreationErrorResponse.md
-docs/WebhookEventType.md
-docs/WebhooksList200Response.md
 git_push.sh
 pluggy_sdk/__init__.py
 pluggy_sdk/api/__init__.py
@@ -280,7 +273,6 @@ pluggy_sdk/api/pix_por_biometria_api.py
 pluggy_sdk/api/scr_api.py
 pluggy_sdk/api/smart_transfer_api.py
 pluggy_sdk/api/transaction_api.py
-pluggy_sdk/api/webhook_api.py
 pluggy_sdk/api_client.py
 pluggy_sdk/api_response.py
 pluggy_sdk/configuration.py
@@ -350,7 +342,6 @@ pluggy_sdk/models/create_pix_biometric_payment_request.py
 pluggy_sdk/models/create_pix_qr_payment_request.py
 pluggy_sdk/models/create_smart_transfer_payment.py
 pluggy_sdk/models/create_smart_transfer_preauthorization.py
-pluggy_sdk/models/create_webhook.py
 pluggy_sdk/models/credential_select_option.py
 pluggy_sdk/models/credit_card_metadata.py
 pluggy_sdk/models/credit_data.py
@@ -509,11 +500,6 @@ pluggy_sdk/models/update_item_parameters.py
 pluggy_sdk/models/update_payment_recipient.py
 pluggy_sdk/models/update_payment_request.py
 pluggy_sdk/models/update_transaction.py
-pluggy_sdk/models/update_webhook.py
-pluggy_sdk/models/webhook.py
-pluggy_sdk/models/webhook_creation_error_response.py
-pluggy_sdk/models/webhook_event_type.py
-pluggy_sdk/models/webhooks_list200_response.py
 pluggy_sdk/models/weekly.py
 pluggy_sdk/py.typed
 pluggy_sdk/rest.py
