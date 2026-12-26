@@ -1,7 +1,7 @@
 """
     Pluggy API
 
-    Pluggy's main API to review data and execute connectors
+    Pluggy's main API to review data and execute connectors.  Every endpoint is rate limited, counted per endpoint, per IP, per minute: 6,400 requests per minute by default, and less on the endpoints listed in [Rate limits](https://docs.pluggy.ai/docs/developer-tools/rate-limits). Over the limit the API answers `429` with a `Retry-After` header.
 
     The version of the OpenAPI document: 1.0.0
     Contact: hello@pluggy.ai
@@ -20,7 +20,7 @@ from setuptools import setup, find_packages  # noqa: H301
 # prerequisite: setuptools
 # http://pypi.python.org/pypi/setuptools
 NAME = "pluggy-sdk"
-VERSION = "1.0.0.post81"
+VERSION = "1.0.0.post82"
 PYTHON_REQUIRES = ">= 3.11"
 REQUIRES = [
     "urllib3 >= 2.7.0, < 3.0.0",
@@ -43,7 +43,7 @@ setup(
     license="MIT",
     long_description_content_type='text/markdown',
     long_description="""\
-    Pluggy&#39;s main API to review data and execute connectors
+    Pluggy&#39;s main API to review data and execute connectors.  Every endpoint is rate limited, counted per endpoint, per IP, per minute: 6,400 requests per minute by default, and less on the endpoints listed in [Rate limits](https://docs.pluggy.ai/docs/developer-tools/rate-limits). Over the limit the API answers &#x60;429&#x60; with a &#x60;Retry-After&#x60; header.
     """,  # noqa: E501
     package_data={"pluggy_sdk": ["py.typed"]},
 )

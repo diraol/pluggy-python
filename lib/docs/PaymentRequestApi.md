@@ -97,7 +97,10 @@ Name | Type | Description  | Notes
 
 Create PIX QR payment request
 
-Creates the PIX QR payment request resource
+Creates a payment request from a PIX QR code. The amount is always taken from the QR code:
+- Static: the amount in the code. Static codes without an amount are not supported.
+- Dynamic, immediate: the original amount of the charge.
+- Dynamic, with a due date: the final amount reported by the issuing bank, including interest, fines, discounts and rebates. It is updated until the payment starts, because it can change from one day to the next.
 
 ### Example
 
@@ -169,6 +172,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Create a PIX QR payment request. |  -  |
+**400** | The PIX QR code is invalid or has no valid amount. No payment request is created. |  -  |
+**424** | The bank that issued the dynamic PIX QR code did not return its data. No payment request is created. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

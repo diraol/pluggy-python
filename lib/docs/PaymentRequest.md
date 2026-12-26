@@ -7,7 +7,7 @@ Response with information related to a payment request
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** | Primary identifier | 
-**amount** | **float** | Requested amount. For automatic pix it won&#39;t be returned | [optional] 
+**amount** | **float** | Requested amount. For automatic pix it won&#39;t be returned. For a PIX QR code with a due date, it can change while the payment is pending: it is updated with the amount reported by the issuing bank when you retrieve the payment request and when the payment intent is created. | [optional] 
 **fees** | **float** | Fees charged for the payment request. This includes both Pluggy&#39;s fees and any customer-specific fees. Fees are calculated based on the payment method (PIX or Boleto) and the client&#39;s pricing configuration. For sandbox accounts, fees are set to 0. | [optional] 
 **description** | **str** | Payment description | [optional] 
 **status** | [**PaymentRequestStatus**](PaymentRequestStatus.md) |  | 

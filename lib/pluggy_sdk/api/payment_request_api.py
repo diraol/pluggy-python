@@ -1,7 +1,7 @@
 """
     Pluggy API
 
-    Pluggy's main API to review data and execute connectors
+    Pluggy's main API to review data and execute connectors.  Every endpoint is rate limited, counted per endpoint, per IP, per minute: 6,400 requests per minute by default, and less on the endpoints listed in [Rate limits](https://docs.pluggy.ai/docs/developer-tools/rate-limits). Over the limit the API answers `429` with a `Retry-After` header.
 
     The version of the OpenAPI document: 1.0.0
     Contact: hello@pluggy.ai
@@ -338,7 +338,7 @@ class PaymentRequestApi:
     ) -> PaymentRequest:
         """Create PIX QR payment request
 
-        Creates the PIX QR payment request resource
+        Creates a payment request from a PIX QR code. The amount is always taken from the QR code: - Static: the amount in the code. Static codes without an amount are not supported. - Dynamic, immediate: the original amount of the charge. - Dynamic, with a due date: the final amount reported by the issuing bank, including interest, fines, discounts and rebates. It is updated until the payment starts, because it can change from one day to the next.
 
         :param create_pix_qr_payment_request: (required)
         :type create_pix_qr_payment_request: CreatePixQrPaymentRequest
@@ -374,6 +374,8 @@ class PaymentRequestApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaymentRequest",
+            '400': "GlobalErrorResponse",
+            '424': "GlobalErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -405,7 +407,7 @@ class PaymentRequestApi:
     ) -> ApiResponse[PaymentRequest]:
         """Create PIX QR payment request
 
-        Creates the PIX QR payment request resource
+        Creates a payment request from a PIX QR code. The amount is always taken from the QR code: - Static: the amount in the code. Static codes without an amount are not supported. - Dynamic, immediate: the original amount of the charge. - Dynamic, with a due date: the final amount reported by the issuing bank, including interest, fines, discounts and rebates. It is updated until the payment starts, because it can change from one day to the next.
 
         :param create_pix_qr_payment_request: (required)
         :type create_pix_qr_payment_request: CreatePixQrPaymentRequest
@@ -441,6 +443,8 @@ class PaymentRequestApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaymentRequest",
+            '400': "GlobalErrorResponse",
+            '424': "GlobalErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -472,7 +476,7 @@ class PaymentRequestApi:
     ) -> RESTResponseType:
         """Create PIX QR payment request
 
-        Creates the PIX QR payment request resource
+        Creates a payment request from a PIX QR code. The amount is always taken from the QR code: - Static: the amount in the code. Static codes without an amount are not supported. - Dynamic, immediate: the original amount of the charge. - Dynamic, with a due date: the final amount reported by the issuing bank, including interest, fines, discounts and rebates. It is updated until the payment starts, because it can change from one day to the next.
 
         :param create_pix_qr_payment_request: (required)
         :type create_pix_qr_payment_request: CreatePixQrPaymentRequest
@@ -508,6 +512,8 @@ class PaymentRequestApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaymentRequest",
+            '400': "GlobalErrorResponse",
+            '424': "GlobalErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,

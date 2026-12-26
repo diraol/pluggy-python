@@ -4,7 +4,7 @@
 """
     Pluggy API
 
-    Pluggy's main API to review data and execute connectors
+    Pluggy's main API to review data and execute connectors.  Every endpoint is rate limited, counted per endpoint, per IP, per minute: 6,400 requests per minute by default, and less on the endpoints listed in [Rate limits](https://docs.pluggy.ai/docs/developer-tools/rate-limits). Over the limit the API answers `429` with a `Retry-After` header.
 
     The version of the OpenAPI document: 1.0.0
     Contact: hello@pluggy.ai

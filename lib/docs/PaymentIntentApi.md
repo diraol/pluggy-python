@@ -88,6 +88,7 @@ Name | Type | Description  | Notes
 **200** | Create a payment intent. |  -  |
 **400** | Invalid parameters |  -  |
 **403** | The payment request is Pix por biometria: its payment intents are created only by the Pluggy payment page |  -  |
+**424** | The payment request has a PIX QR code with a due date and the bank that issued it did not return the current amount. No payment is started. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

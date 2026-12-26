@@ -3,7 +3,7 @@
 """
     Pluggy API
 
-    Pluggy's main API to review data and execute connectors
+    Pluggy's main API to review data and execute connectors.  Every endpoint is rate limited, counted per endpoint, per IP, per minute: 6,400 requests per minute by default, and less on the endpoints listed in [Rate limits](https://docs.pluggy.ai/docs/developer-tools/rate-limits). Over the limit the API answers `429` with a `Retry-After` header.
 
     The version of the OpenAPI document: 1.0.0
     Contact: hello@pluggy.ai
@@ -40,7 +40,7 @@ class PaymentRequest(BaseModel):
     Response with information related to a payment request
     """ # noqa: E501
     id: StrictStr = Field(description="Primary identifier")
-    amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Requested amount. For automatic pix it won't be returned")
+    amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Requested amount. For automatic pix it won't be returned. For a PIX QR code with a due date, it can change while the payment is pending: it is updated with the amount reported by the issuing bank when you retrieve the payment request and when the payment intent is created.")
     fees: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Fees charged for the payment request. This includes both Pluggy's fees and any customer-specific fees. Fees are calculated based on the payment method (PIX or Boleto) and the client's pricing configuration. For sandbox accounts, fees are set to 0.")
     description: Optional[StrictStr] = Field(default=None, description="Payment description")
     status: PaymentRequestStatus
