@@ -30,7 +30,7 @@ class LoanContractedFinanceCharge(BaseModel):
     """ # noqa: E501
     type: Optional[StrictStr] = Field(default=None, description="Charge type agreed in the contract (https://openbanking-brasil.github.io/openapi/swagger-apis/loans/?urls.primaryName=2.0.1#model-EnumContractFinanceChargeType)")
     additional_info: Optional[StrictStr] = Field(default=None, description="Field for additional information", alias="additionalInfo")
-    rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Charge value in percentage agreed in the contract")
+    rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Charge value in percentage agreed in the contract. 1 = 100%")
     __properties: ClassVar[List[str]] = ["type", "additionalInfo", "rate"]
 
     model_config = ConfigDict(

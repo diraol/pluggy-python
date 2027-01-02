@@ -7,6 +7,7 @@ Redirect urls after the preauthorization flow was completed or ended in error st
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **success** | **str** | Url to be redirected after the preauthorization was completed | [optional] 
+**pending** | **str** | Url to be redirected when the user came back but the bank has not confirmed the preauthorization yet, for example when another approver has to sign. Wait for the &#x60;smart_transfer_preauthorization/completed&#x60; webhook or retrieve the preauthorization to know the result | [optional] 
 **error** | **str** | Url to be redirected after the preauthorization ended in error status | [optional] 
 
 ## Example

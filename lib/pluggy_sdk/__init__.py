@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "1.0.0.post82"
+__version__ = "1.0.0.post83"
 
 # Define package exports
 __all__ = [
@@ -27,6 +27,7 @@ __all__ = [
     "CategoryApi",
     "ConnectorApi",
     "ConsentApi",
+    "ExchangeOperationApi",
     "IdentityApi",
     "InvestmentApi",
     "ItemsApi",
@@ -125,6 +126,7 @@ __all__ = [
     "CredentialSelectOption",
     "CreditCardMetadata",
     "CreditData",
+    "CursorPageResponseExchangeOperations",
     "CursorPageResponseInvestmentTransactions",
     "CursorPageResponseInvestments",
     "CursorPageResponseItems",
@@ -136,6 +138,12 @@ __all__ = [
     "Document",
     "EconomicActivity",
     "Email",
+    "ExchangeOperation",
+    "ExchangeOperationEvent",
+    "ExchangeOperationEventForeignParty",
+    "ExchangeOperationForeignCurrencyDelivery",
+    "ExchangeOperationInstitution",
+    "ExchangeOperationMoney",
     "GeographicCoordinates",
     "GlobalErrorResponse",
     "ICountResponse",
@@ -291,6 +299,7 @@ from pluggy_sdk.api.boleto_management_api import BoletoManagementApi as BoletoMa
 from pluggy_sdk.api.category_api import CategoryApi as CategoryApi
 from pluggy_sdk.api.connector_api import ConnectorApi as ConnectorApi
 from pluggy_sdk.api.consent_api import ConsentApi as ConsentApi
+from pluggy_sdk.api.exchange_operation_api import ExchangeOperationApi as ExchangeOperationApi
 from pluggy_sdk.api.identity_api import IdentityApi as IdentityApi
 from pluggy_sdk.api.investment_api import InvestmentApi as InvestmentApi
 from pluggy_sdk.api.items_api import ItemsApi as ItemsApi
@@ -393,6 +402,7 @@ from pluggy_sdk.models.create_smart_transfer_preauthorization import CreateSmart
 from pluggy_sdk.models.credential_select_option import CredentialSelectOption as CredentialSelectOption
 from pluggy_sdk.models.credit_card_metadata import CreditCardMetadata as CreditCardMetadata
 from pluggy_sdk.models.credit_data import CreditData as CreditData
+from pluggy_sdk.models.cursor_page_response_exchange_operations import CursorPageResponseExchangeOperations as CursorPageResponseExchangeOperations
 from pluggy_sdk.models.cursor_page_response_investment_transactions import CursorPageResponseInvestmentTransactions as CursorPageResponseInvestmentTransactions
 from pluggy_sdk.models.cursor_page_response_investments import CursorPageResponseInvestments as CursorPageResponseInvestments
 from pluggy_sdk.models.cursor_page_response_items import CursorPageResponseItems as CursorPageResponseItems
@@ -404,6 +414,12 @@ from pluggy_sdk.models.disaggregated_credit_limit import DisaggregatedCreditLimi
 from pluggy_sdk.models.document import Document as Document
 from pluggy_sdk.models.economic_activity import EconomicActivity as EconomicActivity
 from pluggy_sdk.models.email import Email as Email
+from pluggy_sdk.models.exchange_operation import ExchangeOperation as ExchangeOperation
+from pluggy_sdk.models.exchange_operation_event import ExchangeOperationEvent as ExchangeOperationEvent
+from pluggy_sdk.models.exchange_operation_event_foreign_party import ExchangeOperationEventForeignParty as ExchangeOperationEventForeignParty
+from pluggy_sdk.models.exchange_operation_foreign_currency_delivery import ExchangeOperationForeignCurrencyDelivery as ExchangeOperationForeignCurrencyDelivery
+from pluggy_sdk.models.exchange_operation_institution import ExchangeOperationInstitution as ExchangeOperationInstitution
+from pluggy_sdk.models.exchange_operation_money import ExchangeOperationMoney as ExchangeOperationMoney
 from pluggy_sdk.models.geographic_coordinates import GeographicCoordinates as GeographicCoordinates
 from pluggy_sdk.models.global_error_response import GlobalErrorResponse as GlobalErrorResponse
 from pluggy_sdk.models.i_count_response import ICountResponse as ICountResponse

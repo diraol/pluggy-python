@@ -9,6 +9,7 @@ from pluggy_sdk.api.boleto_management_api import BoletoManagementApi
 from pluggy_sdk.api.category_api import CategoryApi
 from pluggy_sdk.api.connector_api import ConnectorApi
 from pluggy_sdk.api.consent_api import ConsentApi
+from pluggy_sdk.api.exchange_operation_api import ExchangeOperationApi
 from pluggy_sdk.api.identity_api import IdentityApi
 from pluggy_sdk.api.investment_api import InvestmentApi
 from pluggy_sdk.api.items_api import ItemsApi

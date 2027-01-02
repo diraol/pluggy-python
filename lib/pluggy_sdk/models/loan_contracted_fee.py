@@ -33,7 +33,7 @@ class LoanContractedFee(BaseModel):
     charge_type: Optional[StrictStr] = Field(default=None, description="Charge type for the rate agreed in the contract", alias="chargeType")
     charge: Optional[StrictStr] = Field(default=None, description="Billing method related to the tariff agreed in the contract")
     amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Monetary value of the tariff agreed in the contract")
-    rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Rate value in percentage agreed in the contract")
+    rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Rate value in percentage agreed in the contract. 1 = 100%")
     __properties: ClassVar[List[str]] = ["name", "code", "chargeType", "charge", "amount", "rate"]
 
     @field_validator('charge_type')

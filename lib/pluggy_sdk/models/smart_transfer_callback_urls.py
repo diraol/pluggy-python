@@ -30,8 +30,9 @@ class SmartTransferCallbackUrls(BaseModel):
     Redirect urls after the preauthorization flow was completed or ended in error status
     """ # noqa: E501
     success: Optional[Annotated[str, Field(strict=True, max_length=2048)]] = Field(default=None, description="Url to be redirected after the preauthorization was completed")
+    pending: Optional[Annotated[str, Field(strict=True, max_length=2048)]] = Field(default=None, description="Url to be redirected when the user came back but the bank has not confirmed the preauthorization yet, for example when another approver has to sign. Wait for the `smart_transfer_preauthorization/completed` webhook or retrieve the preauthorization to know the result")
     error: Optional[Annotated[str, Field(strict=True, max_length=2048)]] = Field(default=None, description="Url to be redirected after the preauthorization ended in error status")
-    __properties: ClassVar[List[str]] = ["success", "error"]
+    __properties: ClassVar[List[str]] = ["success", "pending", "error"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -85,6 +86,7 @@ class SmartTransferCallbackUrls(BaseModel):
 
         _obj = cls.model_validate({
             "success": obj.get("success"),
+            "pending": obj.get("pending"),
             "error": obj.get("error")
         })
         return _obj

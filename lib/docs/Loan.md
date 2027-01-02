@@ -23,7 +23,7 @@ Name | Type | Description | Notes
 **installment_periodicity** | **str** | Installments regular frequency | [optional] 
 **installment_periodicity_additional_info** | **str** | Mandatory field to complement the information regarding the regular payment frequency when installmentPeriodicity has value &#39;OTHERS&#39; | [optional] 
 **first_installment_due_date** | **datetime** | First installment due date | [optional] 
-**cet** | **float** | CET - Custo Efetivo Total must be expressed as an annual percentage rate and incorporates all charges and expenses incurred in credit operations (interest rate, but also tariffs, taxes, insurance and other expenses charged) | [optional] 
+**cet** | **float** | CET - Custo Efetivo Total must be expressed as an annual percentage rate and incorporates all charges and expenses incurred in credit operations (interest rate, but also tariffs, taxes, insurance and other expenses charged). 1 &#x3D; 100%, so 0.29 is 29% per year | [optional] 
 **amortization_scheduled** | **str** | Amortization system (https://openbanking-brasil.github.io/openapi/swagger-apis/loans/?urls.primaryName&#x3D;2.0.1#model-EnumContractAmortizationScheduled) | [optional] 
 **amortization_scheduled_additional_info** | **str** | Mandatory field to complement the information regarding the scheduled amortization when it has value &#39;OTHERS&#39; | [optional] 
 **cnpj_consignee** | **str** | Consignor CNPJ | [optional] 

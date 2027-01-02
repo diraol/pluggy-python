@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **type** | **str** | Charge type agreed in the contract (https://openbanking-brasil.github.io/openapi/swagger-apis/loans/?urls.primaryName&#x3D;2.0.1#model-EnumContractFinanceChargeType) | [optional] 
 **additional_info** | **str** | Field for additional information | [optional] 
-**rate** | **float** | Charge value in percentage agreed in the contract | [optional] 
+**rate** | **float** | Charge value in percentage agreed in the contract. 1 &#x3D; 100% | [optional] 
 
 ## Example
 

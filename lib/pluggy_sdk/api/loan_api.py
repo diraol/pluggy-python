@@ -17,6 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field
+from typing import Optional
 from typing_extensions import Annotated
 from uuid import UUID
 from pluggy_sdk.models.loan import Loan
@@ -44,6 +45,8 @@ class LoanApi:
     def loans_list(
         self,
         item_id: Annotated[UUID, Field(description="Item's primary identifier")],
+        page_size: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Page size for the paging request, default: 500. Maximum: 500")] = None,
+        page: Annotated[Optional[Annotated[int, Field(le=1000000, strict=True, ge=1)]], Field(description="Page number for the paging request, default: 1")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -63,6 +66,10 @@ class LoanApi:
 
         :param item_id: Item's primary identifier (required)
         :type item_id: UUID
+        :param page_size: Page size for the paging request, default: 500. Maximum: 500
+        :type page_size: int
+        :param page: Page number for the paging request, default: 1
+        :type page: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -87,6 +94,8 @@ class LoanApi:
 
         _param = self._loans_list_serialize(
             item_id=item_id,
+            page_size=page_size,
+            page=page,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -111,6 +120,8 @@ class LoanApi:
     def loans_list_with_http_info(
         self,
         item_id: Annotated[UUID, Field(description="Item's primary identifier")],
+        page_size: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Page size for the paging request, default: 500. Maximum: 500")] = None,
+        page: Annotated[Optional[Annotated[int, Field(le=1000000, strict=True, ge=1)]], Field(description="Page number for the paging request, default: 1")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -130,6 +141,10 @@ class LoanApi:
 
         :param item_id: Item's primary identifier (required)
         :type item_id: UUID
+        :param page_size: Page size for the paging request, default: 500. Maximum: 500
+        :type page_size: int
+        :param page: Page number for the paging request, default: 1
+        :type page: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -154,6 +169,8 @@ class LoanApi:
 
         _param = self._loans_list_serialize(
             item_id=item_id,
+            page_size=page_size,
+            page=page,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -178,6 +195,8 @@ class LoanApi:
     def loans_list_without_preload_content(
         self,
         item_id: Annotated[UUID, Field(description="Item's primary identifier")],
+        page_size: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Page size for the paging request, default: 500. Maximum: 500")] = None,
+        page: Annotated[Optional[Annotated[int, Field(le=1000000, strict=True, ge=1)]], Field(description="Page number for the paging request, default: 1")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -197,6 +216,10 @@ class LoanApi:
 
         :param item_id: Item's primary identifier (required)
         :type item_id: UUID
+        :param page_size: Page size for the paging request, default: 500. Maximum: 500
+        :type page_size: int
+        :param page: Page number for the paging request, default: 1
+        :type page: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -221,6 +244,8 @@ class LoanApi:
 
         _param = self._loans_list_serialize(
             item_id=item_id,
+            page_size=page_size,
+            page=page,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -240,6 +265,8 @@ class LoanApi:
     def _loans_list_serialize(
         self,
         item_id,
+        page_size,
+        page,
         _request_auth,
         _content_type,
         _headers,
@@ -265,6 +292,14 @@ class LoanApi:
         if item_id is not None:
             
             _query_params.append(('itemId', item_id))
+            
+        if page_size is not None:
+            
+            _query_params.append(('pageSize', page_size))
+            
+        if page is not None:
+            
+            _query_params.append(('page', page))
             
         # process the header parameters
         # process the form parameters

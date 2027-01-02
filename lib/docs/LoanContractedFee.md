@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **charge_type** | **str** | Charge type for the rate agreed in the contract | [optional] 
 **charge** | **str** | Billing method related to the tariff agreed in the contract | [optional] 
 **amount** | **float** | Monetary value of the tariff agreed in the contract | [optional] 
-**rate** | **float** | Rate value in percentage agreed in the contract | [optional] 
+**rate** | **float** | Rate value in percentage agreed in the contract. 1 &#x3D; 100% | [optional] 
 
 ## Example
 
