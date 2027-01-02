@@ -55,6 +55,10 @@
       "description": "Loan information and management"
     },
     {
+      "name": "Exchange Operation",
+      "description": "Foreign exchange operations shared through Open Finance"
+    },
+    {
       "name": "SCR",
       "description": "Bacen's credit information system, consulted through a connected Open Finance item"
     },
@@ -4728,6 +4732,30 @@
               "format": "uuid"
             },
             "example": "d0e8a7f0-6d86-11ea-b77f-2e728ce88125"
+          },
+          {
+            "description": "Page size for the paging request, default: 500. Maximum: 500",
+            "in": "query",
+            "name": "pageSize",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "example": "50"
+          },
+          {
+            "description": "Page number for the paging request, default: 1",
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000
+            },
+            "example": "1"
           }
         ]
       }
@@ -4897,6 +4925,280 @@
               "format": "uuid"
             },
             "example": "d0e8a7f0-6d86-11ea-b77f-2e728ce88125"
+          }
+        ]
+      }
+    },
+    "/exchange-operations": {
+      "get": {
+        "operationId": "exchange-operations-list-by-cursor",
+        "summary": "List exchange operations by cursor",
+        "description": "Recovers the foreign exchange operations of an item, the most recently collected first, using cursor-based pagination. The page is empty when the item does not exist or its data cannot be read. Operations of items shared through MeuPluggy are not available. An operation keeps the values it was contracted with: amendments appear only in `events`, except for the outstanding balance and the due date.",
+        "responses": {
+          "200": {
+            "description": "Retrieve a list of exchange operations for an item using cursor-based pagination",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CursorPageResponseExchangeOperations"
+                },
+                "examples": {
+                  "response": {
+                    "value": {
+                      "results": [
+                        {
+                          "id": "0b0c2c5e-5a0c-4b7e-9a63-0d4e8a1c2f11",
+                          "itemId": "a5c763cb-0952-457b-9936-630f79c5b016",
+                          "providerId": "92792126019929240",
+                          "operationNumber": "393874649456",
+                          "type": "BUY",
+                          "operationDate": "2026-03-07T08:30:00.000Z",
+                          "dueDate": "2026-09-07",
+                          "institution": {
+                            "cnpj": "12345678000195",
+                            "name": "Banco Exemplo"
+                          },
+                          "intermediary": null,
+                          "exchangeRate": {
+                            "amount": 5.1234,
+                            "currencyCode": "BRL"
+                          },
+                          "localAmount": {
+                            "amount": 51234,
+                            "currencyCode": "BRL"
+                          },
+                          "foreignAmount": {
+                            "amount": 10000,
+                            "currencyCode": "USD"
+                          },
+                          "outstandingBalance": {
+                            "amount": 4000,
+                            "currencyCode": "USD"
+                          },
+                          "totalEffectiveRate": null,
+                          "advanceRate": 1,
+                          "foreignCurrencyDelivery": "WIRE_TRANSFER",
+                          "categoryCode": "90302",
+                          "events": [
+                            {
+                              "sequenceNumber": "000000000001",
+                              "type": "SETTLEMENT",
+                              "date": "2026-06-07T08:30:00.000Z",
+                              "dueDate": null,
+                              "exchangeRate": null,
+                              "localAmount": null,
+                              "foreignAmount": {
+                                "amount": 6000,
+                                "currencyCode": "USD"
+                              },
+                              "outstandingBalance": null,
+                              "totalEffectiveRate": null,
+                              "advanceRate": null,
+                              "foreignCurrencyDelivery": null,
+                              "categoryCode": null,
+                              "foreignParty": {
+                                "name": "ACME Corp",
+                                "countryCode": "US",
+                                "relationshipCode": "50"
+                              }
+                            }
+                          ],
+                          "createdAt": "2026-12-28T12:00:00.000Z",
+                          "updatedAt": "2026-12-28T12:00:00.000Z"
+                        }
+                      ],
+                      "next": "?itemId=a5c763cb-0952-457b-9936-630f79c5b016&after=MjAyNi0xMi0yOFQxMjowMDowMC4wMDBafDBiMGMyYzVlLTVhMGMtNGI3ZS05YTYzLTBkNGU4YTFjMmYxMQ%3D%3D"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or invalid parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlobalErrorResponse"
+                },
+                "examples": {
+                  "missingItemId": {
+                    "summary": "Missing itemId",
+                    "value": {
+                      "message": "itemId should not be null or undefined, itemId must be a UUID",
+                      "code": 400
+                    }
+                  },
+                  "invalidCursor": {
+                    "summary": "Invalid cursor",
+                    "value": {
+                      "message": "Invalid cursor. The 'after' parameter must contain only the cursor value. To fetch the next page, append the previous response's 'next' value to the endpoint path (GET /exchange-operations{next}).",
+                      "code": 400,
+                      "codeDescription": "INVALID_CURSOR"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Internal Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlobalErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Exchange Operation"
+        ],
+        "security": [
+          {
+            "default": []
+          }
+        ],
+        "parameters": [
+          {
+            "description": "Item primary identifier",
+            "in": "query",
+            "name": "itemId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "a5c763cb-0952-457b-9936-630f79c5b016"
+          },
+          {
+            "description": "Opaque cursor taken from the `after` query parameter of the previous page's `next` value. Omit it to read the first page. Never build or decode it yourself.",
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/exchange-operations/{id}": {
+      "get": {
+        "operationId": "exchange-operations-retrieve",
+        "summary": "Retrieve",
+        "responses": {
+          "200": {
+            "description": "Retrieve an exchange operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExchangeOperation"
+                },
+                "examples": {
+                  "response": {
+                    "value": {
+                      "id": "0b0c2c5e-5a0c-4b7e-9a63-0d4e8a1c2f11",
+                      "itemId": "a5c763cb-0952-457b-9936-630f79c5b016",
+                      "providerId": "92792126019929240",
+                      "operationNumber": "393874649456",
+                      "type": "BUY",
+                      "operationDate": "2026-03-07T08:30:00.000Z",
+                      "dueDate": "2026-09-07",
+                      "institution": {
+                        "cnpj": "12345678000195",
+                        "name": "Banco Exemplo"
+                      },
+                      "intermediary": null,
+                      "exchangeRate": {
+                        "amount": 5.1234,
+                        "currencyCode": "BRL"
+                      },
+                      "localAmount": {
+                        "amount": 51234,
+                        "currencyCode": "BRL"
+                      },
+                      "foreignAmount": {
+                        "amount": 10000,
+                        "currencyCode": "USD"
+                      },
+                      "outstandingBalance": {
+                        "amount": 4000,
+                        "currencyCode": "USD"
+                      },
+                      "totalEffectiveRate": null,
+                      "advanceRate": 1,
+                      "foreignCurrencyDelivery": "WIRE_TRANSFER",
+                      "categoryCode": "90302",
+                      "events": [
+                        {
+                          "sequenceNumber": "000000000001",
+                          "type": "SETTLEMENT",
+                          "date": "2026-06-07T08:30:00.000Z",
+                          "dueDate": null,
+                          "exchangeRate": null,
+                          "localAmount": null,
+                          "foreignAmount": {
+                            "amount": 6000,
+                            "currencyCode": "USD"
+                          },
+                          "outstandingBalance": null,
+                          "totalEffectiveRate": null,
+                          "advanceRate": null,
+                          "foreignCurrencyDelivery": null,
+                          "categoryCode": null,
+                          "foreignParty": {
+                            "name": "ACME Corp",
+                            "countryCode": "US",
+                            "relationshipCode": "50"
+                          }
+                        }
+                      ],
+                      "createdAt": "2026-12-28T12:00:00.000Z",
+                      "updatedAt": "2026-12-28T12:00:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Exchange operation not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlobalErrorResponse"
+                },
+                "example": {
+                  "code": 404,
+                  "codeDescription": "EXCHANGE_OPERATION_NOT_FOUND",
+                  "message": "Exchange operation not found"
+                }
+              }
+            }
+          }
+        },
+        "description": "Recovers an exchange operation by its id. An operation keeps the values it was contracted with: amendments appear only in `events`, except for the outstanding balance and the due date.",
+        "tags": [
+          "Exchange Operation"
+        ],
+        "security": [
+          {
+            "default": []
+          }
+        ],
+        "parameters": [
+          {
+            "description": "Exchange operation primary identifier",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "0b0c2c5e-5a0c-4b7e-9a63-0d4e8a1c2f11"
           }
         ]
       }
@@ -10291,7 +10593,8 @@
                 "IDENTITY",
                 "BROKERAGE_NOTE",
                 "MOVE_SECURITY",
-                "LOANS"
+                "LOANS",
+                "EXCHANGE_OPERATIONS"
               ]
             },
             "description": "Products supported by the connector"
@@ -10755,7 +11058,8 @@
                 "IDENTITY",
                 "BROKERAGE_NOTE",
                 "MOVE_SECURITY",
-                "LOANS"
+                "LOANS",
+                "EXCHANGE_OPERATIONS"
               ]
             },
             "description": "Products collected by the item"
@@ -10896,7 +11200,8 @@
                 "IDENTITY",
                 "BROKERAGE_NOTE",
                 "MOVE_SECURITY",
-                "LOANS"
+                "LOANS",
+                "EXCHANGE_OPERATIONS"
               ]
             },
             "description": "Products to be collected in the connection"
@@ -10961,7 +11266,8 @@
                 "IDENTITY",
                 "BROKERAGE_NOTE",
                 "MOVE_SECURITY",
-                "LOANS"
+                "LOANS",
+                "EXCHANGE_OPERATIONS"
               ]
             },
             "description": "Products to be collected in the connection"
@@ -11003,6 +11309,9 @@
             "$ref": "#/components/schemas/StatusDetailProduct"
           },
           "loans": {
+            "$ref": "#/components/schemas/StatusDetailProduct"
+          },
+          "exchangeOperations": {
             "$ref": "#/components/schemas/StatusDetailProduct"
           }
         },
@@ -13814,7 +14123,8 @@
                 "IDENTITY",
                 "BROKERAGE_NOTE",
                 "MOVE_SECURITY",
-                "LOANS"
+                "LOANS",
+                "EXCHANGE_OPERATIONS"
               ]
             },
             "description": "Products to be collected in items created or updated with this connect token. Used only when the item request doesn't send its own products."
@@ -14007,7 +14317,7 @@
           },
           "CET": {
             "type": "number",
-            "description": "CET - Custo Efetivo Total must be expressed as an annual percentage rate and incorporates all charges and expenses incurred in credit operations (interest rate, but also tariffs, taxes, insurance and other expenses charged)"
+            "description": "CET - Custo Efetivo Total must be expressed as an annual percentage rate and incorporates all charges and expenses incurred in credit operations (interest rate, but also tariffs, taxes, insurance and other expenses charged). 1 = 100%, so 0.29 is 29% per year"
           },
           "amortizationScheduled": {
             "type": "string",
@@ -14262,7 +14572,7 @@
           },
           "rate": {
             "type": "number",
-            "description": "Rate value in percentage agreed in the contract"
+            "description": "Rate value in percentage agreed in the contract. 1 = 100%"
           }
         }
       },
@@ -14278,7 +14588,7 @@
           },
           "rate": {
             "type": "number",
-            "description": "Charge value in percentage agreed in the contract"
+            "description": "Charge value in percentage agreed in the contract. 1 = 100%"
           }
         }
       },
@@ -14383,6 +14693,429 @@
           }
         }
       },
+      "ExchangeOperation": {
+        "type": "object",
+        "description": "A foreign exchange operation. Amendments are not applied to it: apart from `outstandingBalance` and `dueDate`, it keeps the values it was contracted with, and later changes appear only in `events`.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Primary identifier"
+          },
+          "itemId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Identifier of the item linked to the operation"
+          },
+          "providerId": {
+            "type": "string",
+            "description": "Identifier of the operation at the institution"
+          },
+          "operationNumber": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Registration number of the operation at the Central Bank of Brazil. An operation can be shared before it has one."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "BUY",
+              "SELL"
+            ],
+            "description": "Type of operation: the value the institution reports.\n\n- `BUY`: Reported as a purchase of foreign currency\n- `SELL`: Reported as a sale of foreign currency"
+          },
+          "operationDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the operation was contracted"
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date",
+            "description": "Due date of the operation"
+          },
+          "institution": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ExchangeOperationInstitution"
+              }
+            ],
+            "description": "Institution authorized to carry out the operation"
+          },
+          "intermediary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExchangeOperationInstitution"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Intermediary institution of the operation"
+          },
+          "exchangeRate": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ExchangeOperationMoney"
+              }
+            ],
+            "description": "Exchange rate, in BRL per unit of foreign currency"
+          },
+          "localAmount": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ExchangeOperationMoney"
+              }
+            ],
+            "description": "Value of the operation in BRL"
+          },
+          "foreignAmount": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ExchangeOperationMoney"
+              }
+            ],
+            "description": "Value of the operation in the foreign currency"
+          },
+          "outstandingBalance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExchangeOperationMoney"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Outstanding balance of the operation"
+          },
+          "totalEffectiveRate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExchangeOperationMoney"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Total effective rate (VET): cost in BRL per unit of foreign currency, including fees and taxes. It is not a total amount."
+          },
+          "advanceRate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Share of the local currency advanced, as a fraction: 1 is 100%"
+          },
+          "foreignCurrencyDelivery": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ExchangeOperationForeignCurrencyDelivery"
+              }
+            ],
+            "description": "How the foreign currency is delivered"
+          },
+          "categoryCode": {
+            "type": "string",
+            "description": "5 digit code of the nature of the operation, as reported by the institution"
+          },
+          "events": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/ExchangeOperationEvent"
+            },
+            "description": "Events of the operation, oldest first. `null` when they were never collected, empty when the institution has none."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the operation was first stored"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the operation was last stored"
+          }
+        },
+        "required": [
+          "id",
+          "itemId",
+          "providerId",
+          "operationNumber",
+          "type",
+          "operationDate",
+          "dueDate",
+          "institution",
+          "intermediary",
+          "exchangeRate",
+          "localAmount",
+          "foreignAmount",
+          "outstandingBalance",
+          "totalEffectiveRate",
+          "advanceRate",
+          "foreignCurrencyDelivery",
+          "categoryCode",
+          "events",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "ExchangeOperationEvent": {
+        "type": "object",
+        "description": "Something that happened to an exchange operation. It carries only the values the institution reported for it.",
+        "properties": {
+          "sequenceNumber": {
+            "type": "string",
+            "description": "Sequence number of the event, assigned by the Central Bank of Brazil"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "CONTRACTING",
+              "AMENDMENT",
+              "CANCELLATION",
+              "SETTLEMENT",
+              "WRITE_OFF",
+              "WRITE_OFF_REVERSAL",
+              "ANNULMENT",
+              "OTHER"
+            ],
+            "description": "Kind of event.\n\n- `CONTRACTING`: The operation was contracted\n- `AMENDMENT`: The terms of the operation were changed\n- `CANCELLATION`: The operation was cancelled\n- `SETTLEMENT`: The operation was settled, in full or in part\n- `WRITE_OFF`: The operation was written off\n- `WRITE_OFF_REVERSAL`: A write-off was reversed\n- `ANNULMENT`: The operation was annulled\n- `OTHER`: A value not covered by the ones above"
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the event happened"
+          },
+          "dueDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "Due date of the operation"
+          },
+          "exchangeRate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExchangeOperationMoney"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Exchange rate, in BRL per unit of foreign currency"
+          },
+          "localAmount": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExchangeOperationMoney"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Value of the operation in BRL"
+          },
+          "foreignAmount": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExchangeOperationMoney"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Value of the operation in the foreign currency"
+          },
+          "outstandingBalance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExchangeOperationMoney"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Outstanding balance of the operation"
+          },
+          "totalEffectiveRate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExchangeOperationMoney"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Total effective rate (VET): cost in BRL per unit of foreign currency, including fees and taxes. It is not a total amount."
+          },
+          "advanceRate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Share of the local currency advanced, as a fraction: 1 is 100%"
+          },
+          "foreignCurrencyDelivery": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExchangeOperationForeignCurrencyDelivery"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How the foreign currency is delivered"
+          },
+          "categoryCode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "5 digit code of the nature of the operation, as reported by the institution"
+          },
+          "foreignParty": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Party abroad in the event",
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Name of the party"
+              },
+              "countryCode": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Country of the party"
+              },
+              "relationshipCode": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Code of the relationship between the client and the party"
+              }
+            },
+            "required": [
+              "name",
+              "countryCode",
+              "relationshipCode"
+            ]
+          }
+        },
+        "required": [
+          "sequenceNumber",
+          "type",
+          "date",
+          "dueDate",
+          "exchangeRate",
+          "localAmount",
+          "foreignAmount",
+          "outstandingBalance",
+          "totalEffectiveRate",
+          "advanceRate",
+          "foreignCurrencyDelivery",
+          "categoryCode",
+          "foreignParty"
+        ]
+      },
+      "ExchangeOperationMoney": {
+        "type": "object",
+        "description": "An amount and its currency",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "description": "Amount"
+          },
+          "currencyCode": {
+            "type": "string",
+            "description": "ISO 4217 currency code"
+          }
+        },
+        "required": [
+          "amount",
+          "currencyCode"
+        ]
+      },
+      "ExchangeOperationInstitution": {
+        "type": "object",
+        "description": "A financial institution",
+        "properties": {
+          "cnpj": {
+            "type": "string",
+            "description": "CNPJ, as reported by the institution. It can be alphanumeric."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Name of the institution"
+          }
+        },
+        "required": [
+          "cnpj",
+          "name"
+        ]
+      },
+      "ExchangeOperationForeignCurrencyDelivery": {
+        "type": "string",
+        "enum": [
+          "DOMESTIC_FOREIGN_CURRENCY_ACCOUNT",
+          "EXPORTER_ACCOUNT_OR_PAYMENT_ABROAD",
+          "CASH_OR_TRAVELLERS_CHEQUES",
+          "PREPAID_CARD",
+          "WIRE_TRANSFER",
+          "NO_MOVEMENT",
+          "OTHERS",
+          "SIGHT_LETTER_OF_CREDIT",
+          "TERM_LETTER_OF_CREDIT",
+          "DEPOSIT_ACCOUNT",
+          "CHEQUE",
+          "SECURITIES",
+          "SYMBOLIC",
+          "EXPORTER_ACCOUNT_HELD_ABROAD",
+          "RECIPROCAL_PAYMENTS_AGREEMENT",
+          "OTHER"
+        ],
+        "description": "How the foreign currency is delivered.\n\n- `DOMESTIC_FOREIGN_CURRENCY_ACCOUNT`: Foreign currency deposit account in Brazil\n- `EXPORTER_ACCOUNT_OR_PAYMENT_ABROAD`: Exporter's deposit or payment account at an institution abroad\n- `CASH_OR_TRAVELLERS_CHEQUES`: Cash or traveller's cheques\n- `PREPAID_CARD`: Prepaid card\n- `WIRE_TRANSFER`: Wire transfer\n- `NO_MOVEMENT`: No movement of funds\n- `OTHERS`: The institution's generic \"others\" option\n- `SIGHT_LETTER_OF_CREDIT`: Sight letter of credit\n- `TERM_LETTER_OF_CREDIT`: Term letter of credit\n- `DEPOSIT_ACCOUNT`: Deposit account\n- `CHEQUE`: Cheque\n- `SECURITIES`: Securities\n- `SYMBOLIC`: Symbolic operation\n- `EXPORTER_ACCOUNT_HELD_ABROAD`: Exporter's deposit account held abroad\n- `RECIPROCAL_PAYMENTS_AGREEMENT`: Reciprocal payments and credits agreement\n- `OTHER`: A value not covered by the ones above"
+      },
+      "CursorPageResponseExchangeOperations": {
+        "type": "object",
+        "description": "Cursor-based paginated response for exchange operations",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExchangeOperation"
+            },
+            "description": "List of exchange operations for the current page"
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Ready-to-use query string for the next page: append it as-is to the endpoint path (GET /exchange-operations{next}). Null if there are no more results."
+          }
+        },
+        "required": [
+          "results",
+          "next"
+        ]
+      },
       "ItemResource": {
         "type": "object",
         "description": "One resource the financial institution declared for the item's Open Finance consent, reported verbatim.",
@@ -14404,7 +15137,8 @@
               "CREDIT_FIXED_INCOME",
               "VARIABLE_INCOME",
               "TREASURE_TITLE",
-              "FUND"
+              "FUND",
+              "EXCHANGE"
             ],
             "description": "Open Finance resource type."
           },
@@ -16376,7 +17110,8 @@
                 "IDENTITY",
                 "BROKERAGE_NOTE",
                 "MOVE_SECURITY",
-                "LOANS"
+                "LOANS",
+                "EXCHANGE_OPERATIONS"
               ]
             },
             "description": "Products to be collected in the connection"
@@ -16611,6 +17346,11 @@
             "type": "string",
             "description": "Url to be redirected after the preauthorization was completed"
           },
+          "pending": {
+            "maxLength": 2048,
+            "type": "string",
+            "description": "Url to be redirected when the user came back but the bank has not confirmed the preauthorization yet, for example when another approver has to sign. Wait for the `smart_transfer_preauthorization/completed` webhook or retrieve the preauthorization to know the result"
+          },
           "error": {
             "maxLength": 2048,
             "type": "string",
@@ -16620,6 +17360,7 @@
         "type": "object",
         "example": {
           "success": "https://merchant.example.com/smart-transfers/4821/success",
+          "pending": "https://merchant.example.com/smart-transfers/4821/pending",
           "error": "https://merchant.example.com/smart-transfers/4821/error"
         }
       },
@@ -18314,6 +19055,7 @@
                 "BROKERAGE_NOTE",
                 "MOVE_SECURITY",
                 "LOANS",
+                "EXCHANGE_OPERATIONS",
                 "SCR"
               ]
             },
@@ -18365,6 +19107,7 @@
                 "BROKERAGE_NOTE",
                 "MOVE_SECURITY",
                 "LOANS",
+                "EXCHANGE_OPERATIONS",
                 "SCR"
               ]
             },
